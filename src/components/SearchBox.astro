@@ -1,0 +1,124 @@
+---
+/**
+ * Client-side full-text search powered by Pagefind.
+ * The index is generated at build time into /pagefind/.
+ * Works completely offline after the first load.
+ */
+const base = import.meta.env.BASE_URL;
+---
+
+<div id="search" data-pagefind-ignore>
+  <input
+    type="search"
+    id="search-input"
+    placeholder="অনুসন্ধান করুন..."
+    aria-label="জ্ঞানকোষ অনুসন্ধান"
+    autocomplete="off"
+  />
+  <div id="search-results" hidden></div>
+</div>
+
+<script is:inline define:vars={{ base }}>
+  // Load Pagefind only when the user focuses the search box (lazy)
+  let pagefind = null;
+  let loaded = false;
+
+  async function loadPagefind() {
+    if (loaded) return;
+    loaded = true;
+    try {
+      // Pagefind is emitted to dist/pagefind/ during build
+      const pf = await import(`${base}pagefind/pagefind.js`);
+      pagefind = await pf.default;
+      await pagefind.init();
+    } catch (e) {
+      console.warn("Pagefind not available yet. Run a full build first.", e);
+    }
+  }
+
+  const input = document.getElementById("search-input");
+  const resultsEl = document.getElementById("search-results");
+
+  input?.addEventListener("focus", loadPagefind);
+
+  input?.addEventListener("input", async (e) => {
+    const q = e.target.value.trim();
+    if (!q || !pagefind) {
+      resultsEl.hidden = true;
+      resultsEl.innerHTML = "";
+      return;
+    }
+    const search = await pagefind.search(q);
+    const results = await Promise.all(
+      search.results.slice(0, 8).map((r) => r.data())
+    );
+
+    if (results.length === 0) {
+      resultsEl.innerHTML = `<p class="no-result">কোনো ফলাফল পাওয়া যায়নি</p>`;
+    } else {
+      resultsEl.innerHTML = results
+        .map(
+          (r) =>
+            `<a href="${r.url}" class="search-hit">
+              <strong>${r.meta?.title || r.url}</strong>
+              <span>${r.excerpt || ""}</span>
+            </a>`
+        )
+        .join("");
+    }
+    resultsEl.hidden = false;
+  });
+
+  // Close results when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#search")) {
+      resultsEl.hidden = true;
+    }
+  });
+</script>
+
+<style>
+  #search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 4px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-height: 360px;
+    overflow-y: auto;
+    z-index: 200;
+  }
+  .search-hit {
+    display: block;
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .search-hit:last-child {
+    border-bottom: none;
+  }
+  .search-hit:hover {
+    background: var(--sidebar-bg);
+  }
+  .search-hit strong {
+    display: block;
+    font-size: 0.95rem;
+  }
+  .search-hit span {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+  }
+  .no-result {
+    padding: 0.75rem;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+</style>

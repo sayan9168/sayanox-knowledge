@@ -1,0 +1,121 @@
+---
+/**
+ * Base layout used by every page.
+ * Contains header (logo + search + theme toggle), optional sidebar slot,
+ * main content slot, and footer with CC BY-SA notice.
+ */
+import '../styles/global.css';
+import SearchBox from '../components/SearchBox.astro';
+import Sidebar from '../components/Sidebar.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  showSidebar?: boolean;
+}
+
+const {
+  title = 'Sayanox Knowledge',
+  description = 'বাংলা-প্রথম মুক্ত স্থির জ্ঞানকোষ — কোনো ডাটাবেস বা সার্ভার ছাড়াই',
+  showSidebar = true
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const fullTitle = title === 'Sayanox Knowledge' ? title : `${title} — Sayanox Knowledge`;
+---
+
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <!-- Bengali-friendly fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{fullTitle}</title>
+    <!-- Prevent flash of wrong theme -->
+    <script is:inline>
+      (function () {
+        const saved = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href={base} class="logo">Sayanox Knowledge</a>
+
+      <div class="header-actions">
+        <button
+          class="sidebar-toggle"
+          id="sidebar-toggle"
+          aria-label="সাইডবার দেখান/লুকান"
+          title="মেনু"
+        >
+          ☰
+        </button>
+        <SearchBox />
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="থিম পরিবর্তন"
+          title="লাইট / ডার্ক মোড"
+        >
+          🌓
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      {showSidebar && <Sidebar />}
+      <main class="content" data-pagefind-body>
+        <slot />
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <p>
+        <strong>Sayanox Knowledge</strong> — মুক্ত বাংলা জ্ঞানকোষ।
+        সমস্ত বিষয়বস্তু <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> লাইসেন্সের অধীনে।
+      </p>
+      <p style="margin-top:0.4rem;">
+        <a href={`${base}`}>হোম</a> ·
+        <a href="https://github.com/sayan9168/sayanox-knowledge" target="_blank" rel="noopener">GitHub</a> ·
+        <a href={`${base}wiki/sayanox-knowledge/`}>প্রকল্প সম্পর্কে</a>
+      </p>
+    </footer>
+
+    <script is:inline>
+      // Theme toggle
+      const toggle = document.getElementById('theme-toggle');
+      toggle?.addEventListener('click', () => {
+        const html = document.documentElement;
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          html.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'light');
+        } else {
+          html.setAttribute('data-theme', 'dark');
+          localStorage.setItem('theme', 'dark');
+        }
+      });
+
+      // Mobile sidebar toggle
+      const sidebarToggle = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('sidebar');
+      sidebarToggle?.addEventListener('click', () => {
+        sidebar?.classList.toggle('open');
+      });
+    </script>
+  </body>
+</html>
