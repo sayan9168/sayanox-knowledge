@@ -1,0 +1,23 @@
+---
+/**
+ * Dynamic route for individual wiki articles.
+ * Generates one static HTML page per Markdown file in the collection.
+ */
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('wiki');
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article }
+  }));
+}
+
+const { article } = Astro.props;
+const { Content, headings } = await article.render();
+---
+
+<ArticleLayout article={article} headings={headings}>
+  <Content />
+</ArticleLayout>

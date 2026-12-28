@@ -1,0 +1,43 @@
+---
+/**
+ * Category listing page.
+ * One static page per unique category found in the content collection.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('wiki');
+  const categories = [...new Set(articles.map((a) => a.data.category))];
+  return categories.map((category) => ({
+    params: { category },
+    props: { category }
+  }));
+}
+
+const { category } = Astro.props;
+const all = await getCollection('wiki');
+const articles = all
+  .filter((a) => a.data.category === category)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'bn'));
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title={`${category} — বিষয়`} description={`${category} বিষয়ের সব নিবন্ধ`}>
+  <h1>{category}</h1>
+  <p>{articles.length} টি নিবন্ধ</p>
+
+  <ul class="article-list">
+    {articles.map((a) => (
+      <li>
+        <a href={`${base}wiki/${a.slug}/`}>{a.data.title}</a>
+        <div class="desc">{a.data.description}</div>
+      </li>
+    ))}
+  </ul>
+
+  <p style="margin-top:1.5rem;">
+    <a href={base}>← হোমে ফিরে যান</a>
+  </p>
+</BaseLayout>

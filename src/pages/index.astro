@@ -1,0 +1,54 @@
+---
+/**
+ * Home page — lists categories and recent articles.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('wiki');
+
+// Group by category
+const byCategory = articles.reduce((acc, a) => {
+  const c = a.data.category;
+  if (!acc[c]) acc[c] = [];
+  acc[c].push(a);
+  return acc;
+}, {} as Record<string, typeof articles>);
+
+const categories = Object.keys(byCategory).sort((a, b) => a.localeCompare(b, 'bn'));
+
+// Recent articles (by updated date)
+const recent = [...articles].sort(
+  (a, b) => b.data.updated.valueOf() - a.data.updated.valueOf()
+).slice(0, 6);
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Sayanox Knowledge" description="বাংলা-প্রথম মুক্ত স্থির জ্ঞানকোষ">
+  <h1>Sayanox Knowledge</h1>
+  <p>
+    বাংলা ভাষায় মুক্ত, সহজে সম্পাদনযোগ্য জ্ঞানকোষ। কোনো ডাটাবেস বা সার্ভারের প্রয়োজন নেই —
+    সব নিবন্ধ মার্কডাউন ফাইল এবং GitHub Pages-এ বিনামূল্যে হোস্ট হয়।
+  </p>
+
+  <h2>বিষয়সমূহ</h2>
+  <div class="category-grid">
+    {categories.map((cat) => (
+      <a href={`${base}category/${encodeURIComponent(cat)}/`} class="category-card" style="text-decoration:none;color:inherit;">
+        <h3>{cat}</h3>
+        <p>{byCategory[cat].length} টি নিবন্ধ</p>
+      </a>
+    ))}
+  </div>
+
+  <h2>সাম্প্রতিক নিবন্ধ</h2>
+  <ul class="article-list">
+    {recent.map((a) => (
+      <li>
+        <a href={`${base}wiki/${a.slug}/`}>{a.data.title}</a>
+        <div class="desc">{a.data.description}</div>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
