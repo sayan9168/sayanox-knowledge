@@ -1,14 +1,15 @@
 ---
 /**
- * Base layout used by every page.
- * Header (logo + search + random article + theme toggle), optional sidebar,
- * main content, footer. Also includes SEO meta tags, JSON-LD structured
- * data, a reading progress bar, back-to-top button, and font-size restore.
+ * Base layout used by every page (bilingual: Bengali default, English under /en/).
+ * Header (logo + sidebar toggle + search + random + language switch + theme),
+ * optional sidebar, main content, footer. Includes SEO meta, JSON-LD,
+ * reading progress bar, back-to-top button, and font-size restore.
  */
 import '../styles/global.css';
 import SearchBox from '../components/SearchBox.astro';
 import Sidebar from '../components/Sidebar.astro';
 import { getCollection } from 'astro:content';
+import { ui, langPrefix, type Lang } from '../i18n/ui';
 
 interface Props {
   title?: string;
@@ -16,29 +17,43 @@ interface Props {
   showSidebar?: boolean;
   ogType?: string;
   jsonLd?: Record<string, unknown>;
+  lang?: Lang;
+  /** URL of this same page in the other language (defaults to that language's home). */
+  altHref?: string;
 }
 
 const {
-  title = 'Sayanox Knowledge',
-  description = 'বাংলা-প্রথম মুক্ত স্থির জ্ঞানকোষ — কোনো ডাটাবেস বা সার্ভার ছাড়াই',
+  title,
+  description,
   showSidebar = true,
   ogType = 'website',
-  jsonLd
+  jsonLd,
+  lang = 'bn',
+  altHref
 } = Astro.props;
 
+const t = ui[lang];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const fullTitle = title === 'Sayanox Knowledge' ? title : `${title} — Sayanox Knowledge`;
+const home = base + langPrefix(lang);
+const otherLang: Lang = lang === 'bn' ? 'en' : 'bn';
+const switchHref = altHref ?? base + langPrefix(otherLang);
+
+const pageTitle = title ?? t.siteName;
+const fullTitle = pageTitle === t.siteName ? t.siteName : `${pageTitle} — ${t.siteName}`;
+const pageDescription = description ?? t.taglineFull;
 const site = Astro.site;
 const canonical = site ? new URL(Astro.url.pathname, site).href : Astro.url.href;
 const ogImage = site ? new URL(`${base}favicon.svg`, site).href : `${base}favicon.svg`;
-const homeUrl = site ? new URL(base, site).href : base;
+const homeUrl = site ? new URL(home, site).href : home;
+const rssHref = `${home}rss.xml`;
+const aboutHref = lang === 'en' ? `${base}wiki/en/sayanox-knowledge/` : `${base}wiki/sayanox-knowledge/`;
 
 const websiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'Sayanox Knowledge',
+  name: t.siteName,
   url: homeUrl,
-  inLanguage: 'bn',
+  inLanguage: lang,
   potentialAction: {
     '@type': 'SearchAction',
     target: `${homeUrl}?q={search_term_string}`,
@@ -46,37 +61,39 @@ const websiteLd = {
   }
 };
 
-// URLs for the "random article" button
+// URLs for the "random article" button — only articles in the current language
 const allArticles = await getCollection('wiki');
-const randomUrls = allArticles.map((a) => `${base}wiki/${a.slug}/`);
+const randomUrls = allArticles
+  .filter((a) => a.data.lang === lang)
+  .map((a) => `${base}wiki/${a.slug}/`);
 ---
 
 <!doctype html>
-<html lang="bn">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={pageDescription} />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fa" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a1b" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="manifest" href={`${base}manifest.webmanifest`} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="application/rss+xml" title="Sayanox Knowledge RSS" href={`${base}rss.xml`} />
+    <link rel="alternate" type="application/rss+xml" title={t.rssTitle} href={rssHref} />
     <!-- Open Graph / Twitter cards -->
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="Sayanox Knowledge" />
+    <meta property="og:site_name" content={t.siteName} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:locale" content="bn_BD" />
+    <meta property="og:locale" content={t.locale} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage} />
-    <!-- Bengali-friendly fonts -->
+    <!-- Bengali + Latin friendly fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -105,31 +122,40 @@ const randomUrls = allArticles.map((a) => `${base}wiki/${a.slug}/`);
   <body>
     <div id="reading-progress" aria-hidden="true"></div>
     <header class="site-header">
-      <a href={base} class="logo">Sayanox Knowledge</a>
+      <a href={home} class="logo">{t.siteName}</a>
 
       <div class="header-actions">
         <button
           class="sidebar-toggle"
           id="sidebar-toggle"
-          aria-label="সাইডবার দেখান/লুকান"
-          title="মেনু"
+          aria-label={t.sidebarToggle}
+          title={t.menu}
         >
           ☰
         </button>
-        <SearchBox />
+        <SearchBox lang={lang} />
         <button
           class="random-btn"
           id="random-article"
-          aria-label="যেকোনো নিবন্ধ পড়ুন"
-          title="যেকোনো নিবন্ধ (র‍্যান্ডম)"
+          aria-label={t.randomArticle}
+          title={t.randomTitle}
         >
           🎲
         </button>
+        <a
+          class="lang-switch"
+          href={switchHref}
+          hreflang={otherLang}
+          lang={otherLang}
+          title={otherLang === 'en' ? 'Read in English' : 'বাংলায় পড়ুন'}
+        >
+          {t.otherLangName}
+        </a>
         <button
           class="theme-toggle"
           id="theme-toggle"
-          aria-label="থিম পরিবর্তন"
-          title="লাইট / ডার্ক মোড"
+          aria-label={t.themeToggle}
+          title={t.themeToggle}
         >
           🌓
         </button>
@@ -137,7 +163,7 @@ const randomUrls = allArticles.map((a) => `${base}wiki/${a.slug}/`);
     </header>
 
     <div class="layout">
-      {showSidebar && <Sidebar />}
+      {showSidebar && <Sidebar lang={lang} />}
       <main class="content" data-pagefind-body>
         <slot />
       </main>
@@ -145,21 +171,20 @@ const randomUrls = allArticles.map((a) => `${base}wiki/${a.slug}/`);
 
     <footer class="site-footer">
       <p>
-        <strong>Sayanox Knowledge</strong> — মুক্ত বাংলা জ্ঞানকোষ।
-        সমস্ত বিষয়বস্তু <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> লাইসেন্সের অধীনে।
+        <strong>{t.siteName}</strong> — {t.footerText}
       </p>
       <p style="margin-top:0.4rem;">
-        <a href={`${base}`}>হোম</a> ·
-        <a href={`${base}all/`}>সব নিবন্ধ</a> ·
-        <a href={`${base}tags/`}>ট্যাগসমূহ</a> ·
-        <a href={`${base}rss.xml`}>RSS</a> ·
-        <a href={`${base}sitemap.xml`}>সাইটম্যাপ</a> ·
+        <a href={home}>{t.home}</a> ·
+        <a href={`${home}all/`}>{t.allArticles}</a> ·
+        <a href={`${home}tags/`}>{t.tags}</a> ·
+        <a href={rssHref}>RSS</a> ·
+        <a href={`${base}sitemap.xml`}>{t.sitemap}</a> ·
         <a href="https://github.com/sayan9168/sayanox-knowledge" target="_blank" rel="noopener">GitHub</a> ·
-        <a href={`${base}wiki/sayanox-knowledge/`}>প্রকল্প সম্পর্কে</a>
+        <a href={aboutHref}>{t.about}</a>
       </p>
     </footer>
 
-    <button id="back-to-top" aria-label="উপরে যান" title="উপরে যান">↑</button>
+    <button id="back-to-top" aria-label={t.backToTop} title={t.backToTop}>↑</button>
 
     <script is:inline define:vars={{ randomUrls }}>
       // Theme toggle
@@ -183,7 +208,7 @@ const randomUrls = allArticles.map((a) => `${base}wiki/${a.slug}/`);
         sidebar?.classList.toggle('open');
       });
 
-      // Random article
+      // Random article (same language)
       const randomBtn = document.getElementById('random-article');
       randomBtn?.addEventListener('click', () => {
         if (randomUrls.length > 0) {

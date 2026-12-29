@@ -1,0 +1,97 @@
+---
+/**
+ * Home page content for one language (used by / and /en/).
+ */
+import { getCollection } from 'astro:content';
+import { ui, categoryIcon, type Lang } from '../i18n/ui';
+import { BASE, articlesIn, groupByCategory, articleHref, langHome } from '../lib/wiki';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const all = await getCollection('wiki');
+const articles = articlesIn(all, lang);
+const byCat = groupByCategory(articles);
+const categories = Object.keys(byCat).sort((a, b) => a.localeCompare(b, t.sortLocale));
+const recent = [...articles]
+  .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
+  .slice(0, 6);
+const tagCount = new Set(articles.flatMap((a) => a.data.tags)).size;
+
+// Article of the day — deterministic per calendar day
+const sorted = [...articles].sort((a, b) => a.slug.localeCompare(b.slug));
+const now = new Date();
+const dayOfYear = Math.floor((now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86400000);
+const featured = sorted.length > 0 ? sorted[dayOfYear % sorted.length] : null;
+
+const bookmarkMap = Object.fromEntries(all.map((a) => [a.slug, a.data.title]));
+const home = langHome(lang);
+---
+
+<h1>{t.heroTitle}</h1>
+<p>{t.heroText}</p>
+
+<div class="stats-row">
+  <div class="stat"><strong>{articles.length}</strong><span>{t.statsArticles}</span></div>
+  <div class="stat"><strong>{categories.length}</strong><span>{t.statsCategories}</span></div>
+  <div class="stat"><strong>{tagCount}</strong><span>{t.statsTags}</span></div>
+</div>
+
+{featured && (
+  <div class="featured-card">
+    <span class="label">{t.articleOfDay}</span>
+    <h3 style="margin-top:0.3rem;">
+      <a href={articleHref(featured.slug)}>{featured.data.title}</a>
+    </h3>
+    <p style="margin:0.3rem 0;">{featured.data.description}</p>
+    <span style="font-size:0.85rem;color:var(--text-muted);">{featured.data.category}</span>
+  </div>
+)}
+
+<section id="bookmarks-section" hidden>
+  <h2>{t.yourBookmarks}</h2>
+  <ul class="article-list" id="bookmarks-list"></ul>
+</section>
+
+<h2>{t.categories}</h2>
+<div class="category-grid">
+  {categories.map((cat) => (
+    <a href={`${home}category/${encodeURIComponent(cat)}/`} class="category-card" style="text-decoration:none;color:inherit;">
+      <h3>{categoryIcon(cat)} {cat}</h3>
+      <p>{t.articleCount(byCat[cat].length)}</p>
+    </a>
+  ))}
+</div>
+
+<h2>{t.recentArticles}</h2>
+<ul class="article-list">
+  {recent.map((a) => (
+    <li>
+      <a href={articleHref(a.slug)}>{a.data.title}</a>
+      <div class="desc">{a.data.description}</div>
+    </li>
+  ))}
+</ul>
+
+<p style="margin-top:1.5rem;">
+  <a href={`${home}all/`}>{t.viewAll}</a> ·
+  <a href={`${home}tags/`}>{t.tags} →</a>
+</p>
+
+<script is:inline define:vars={{ bookmarkMap, base: BASE }}>
+  // Show the reader's bookmarked articles (stored in localStorage)
+  const BOOKMARK_KEY = 'sk-bookmarks';
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem(BOOKMARK_KEY)) || []; } catch {}
+  const valid = list.filter((s) => bookmarkMap[s]);
+  const section = document.getElementById('bookmarks-section');
+  const ul = document.getElementById('bookmarks-list');
+  if (section && ul && valid.length > 0) {
+    section.hidden = false;
+    ul.innerHTML = valid
+      .map((s) => `<li><a href="${base}wiki/${s}/">${bookmarkMap[s]}</a></li>`)
+      .join('');
+  }
+</script>

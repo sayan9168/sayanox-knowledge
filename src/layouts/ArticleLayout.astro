@@ -1,14 +1,14 @@
 ---
 /**
- * Layout for individual wiki articles.
- * Renders breadcrumbs, title, meta (date, reading time, word count),
- * action buttons (share / copy link / bookmark / print / font size /
- * edit on GitHub), clickable tags, TOC with scroll-spy, the Markdown body,
- * related articles, and prev/next navigation.
+ * Layout for individual wiki articles (bn or en).
+ * Breadcrumbs, title, meta (date, reading time, word count), action buttons
+ * (share / copy / bookmark / print / font size / edit), tags, TOC with
+ * scroll-spy, body, related articles, prev/next, and a link to the other-language version.
  */
 import BaseLayout from './BaseLayout.astro';
-import { getCollection } from 'astro:content';
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { ui, counterpartSlug } from '../i18n/ui';
+import { articlesIn, articleHref, langHome, sortByTitle } from '../lib/wiki';
 
 interface Props {
   article: CollectionEntry<'wiki'>;
@@ -17,38 +17,42 @@ interface Props {
 
 const { article, headings = [] } = Astro.props;
 const { title, description, updated, tags, category } = article.data;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const lang = article.data.lang;
+const t = ui[lang];
+const home = langHome(lang);
+const categoryHref = `${home}category/${encodeURIComponent(category)}/`;
 
-const formattedDate = updated.toLocaleDateString('bn-BD', {
+const formattedDate = updated.toLocaleDateString(t.dateLocale, {
   year: 'numeric',
   month: 'long',
   day: 'numeric'
 });
 
-// Reading time estimate (~180 words per minute)
+// Reading time estimate (Bengali ~180 wpm, English ~220 wpm)
 const plainText = (article.body ?? '')
   .replace(/[#>*`[\]()!|\\-]/g, ' ')
   .replace(/\s+/g, ' ')
   .trim();
 const wordCount = plainText ? plainText.split(' ').length : 0;
-const readingMinutes = Math.max(1, Math.ceil(wordCount / 180));
+const readingMinutes = Math.max(1, Math.ceil(wordCount / (lang === 'en' ? 220 : 180)));
 
-// Prev / next article within the same category (Bengali title order)
+// Prev / next + related — within the same language
 const all = await getCollection('wiki');
-const siblings = all
-  .filter((a) => a.data.category === category)
-  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'bn'));
+const pool = articlesIn(all, lang);
+const siblings = sortByTitle(
+  pool.filter((a) => a.data.category === category),
+  lang
+);
 const siblingIndex = siblings.findIndex((a) => a.slug === article.slug);
 const prevArticle = siblingIndex > 0 ? siblings[siblingIndex - 1] : null;
 const nextArticle =
   siblingIndex >= 0 && siblingIndex < siblings.length - 1 ? siblings[siblingIndex + 1] : null;
 
-// Related articles: same category + shared tags, best score first
-const related = all
+const related = pool
   .filter((a) => a.slug !== article.slug)
   .map((a) => {
     let score = a.data.category === category ? 2 : 0;
-    score += a.data.tags.filter((t) => tags.includes(t)).length;
+    score += a.data.tags.filter((tg) => tags.includes(tg)).length;
     return { article: a, score };
   })
   .filter((x) => x.score > 0)
@@ -56,32 +60,37 @@ const related = all
   .slice(0, 3)
   .map((x) => x.article);
 
+// Same article in the other language (if it exists)
+const counterpart = all.find((a) => a.slug === counterpartSlug(article.slug)) ?? null;
+
 // "Edit on GitHub" deep link
 const editUrl = `https://github.com/sayan9168/sayanox-knowledge/blob/main/src/content/wiki/${article.slug}.md`;
 
 // Article structured data (JSON-LD)
 const site = Astro.site;
-const articleUrl = site ? new URL(`${base}wiki/${article.slug}/`, site).href : undefined;
+const articleUrl = site ? new URL(articleHref(article.slug), site).href : undefined;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: title,
   description,
   dateModified: updated.toISOString(),
-  inLanguage: 'bn',
+  inLanguage: lang,
   url: articleUrl,
   articleSection: category,
   keywords: tags.join(', '),
   author: { '@type': 'Organization', name: 'Sayanox Knowledge', url: site?.href },
   publisher: { '@type': 'Organization', name: 'Sayanox Knowledge', url: site?.href }
 };
+const altHref = counterpart ? articleHref(counterpart.slug) : undefined;
+const bannerText = lang === 'bn' ? ui.bn.readInEnglish : ui.en.readInBengali;
 ---
 
-<BaseLayout title={title} description={description} ogType="article" jsonLd={jsonLd}>
-  <nav class="breadcrumbs" aria-label="ব্রেডক্রাম্ব">
-    <a href={base}>হোম</a>
+<BaseLayout title={title} description={description} ogType="article" jsonLd={jsonLd} lang={lang} altHref={altHref}>
+  <nav class="breadcrumbs" aria-label={t.breadcrumb}>
+    <a href={home}>{t.home}</a>
     <span aria-hidden="true">/</span>
-    <a href={`${base}category/${encodeURIComponent(category)}/`}>{category}</a>
+    <a href={categoryHref}>{category}</a>
     <span aria-hidden="true">/</span>
     <span aria-current="page">{title}</span>
   </nav>
@@ -89,36 +98,42 @@ const jsonLd = {
   <article>
     <h1>{title}</h1>
 
+    {counterpart && (
+      <a class="lang-banner" href={articleHref(counterpart.slug)} hreflang={lang === 'bn' ? 'en' : 'bn'} lang={lang === 'bn' ? 'en' : 'bn'}>
+        {bannerText}
+      </a>
+    )}
+
     <div class="article-meta">
-      <span>বিষয়: <a href={`${base}category/${encodeURIComponent(category)}/`}>{category}</a></span>
-      <span>সর্বশেষ হালনাগাদ: {formattedDate}</span>
-      <span>📖 পড়তে সময়: ~{readingMinutes} মিনিট</span>
-      <span>{wordCount} শব্দ</span>
+      <span>{t.categoryLabel}: <a href={categoryHref}>{category}</a></span>
+      <span>{t.lastUpdated}: {formattedDate}</span>
+      <span>{t.readingTime(readingMinutes)}</span>
+      <span>{t.words(wordCount)}</span>
     </div>
 
     <div class="article-actions" data-pagefind-ignore>
-      <button type="button" id="share-btn">↗ শেয়ার করুন</button>
-      <button type="button" id="copy-link-btn">🔗 লিংক কপি</button>
-      <button type="button" id="bookmark-btn">🔖 বুকমার্ক করুন</button>
-      <button type="button" id="print-btn">🖨 ছাপুন</button>
+      <button type="button" id="share-btn">{t.share}</button>
+      <button type="button" id="copy-link-btn">{t.copyLink}</button>
+      <button type="button" id="bookmark-btn">{t.bookmark}</button>
+      <button type="button" id="print-btn">{t.print}</button>
       <span class="font-size-controls">
-        <button type="button" id="font-dec" aria-label="হরফ ছোট করুন" title="হরফ ছোট করুন">A−</button>
-        <button type="button" id="font-inc" aria-label="হরফ বড় করুন" title="হরফ বড় করুন">A+</button>
+        <button type="button" id="font-dec" aria-label={t.fontSmall} title={t.fontSmall}>A−</button>
+        <button type="button" id="font-inc" aria-label={t.fontLarge} title={t.fontLarge}>A+</button>
       </span>
-      <a class="edit-link" href={editUrl} target="_blank" rel="noopener">✎ GitHub-এ সম্পাদনা</a>
+      <a class="edit-link" href={editUrl} target="_blank" rel="noopener">{t.editOnGitHub}</a>
     </div>
 
     {tags.length > 0 && (
       <div class="tags" style="margin-bottom:1rem;">
-        {tags.map((t) => (
-          <a class="tag" href={`${base}tag/${encodeURIComponent(t)}/`}>{t}</a>
+        {tags.map((tg) => (
+          <a class="tag" href={`${home}tag/${encodeURIComponent(tg)}/`}>{tg}</a>
         ))}
       </div>
     )}
 
     {headings.length > 0 && (
-      <nav class="toc" aria-label="সূচিপত্র">
-        <strong>সূচিপত্র</strong>
+      <nav class="toc" aria-label={t.toc}>
+        <strong>{t.toc}</strong>
         <ul>
           {headings
             .filter((h) => h.depth >= 2 && h.depth <= 3)
@@ -138,11 +153,11 @@ const jsonLd = {
 
   {related.length > 0 && (
     <section class="related">
-      <h2>সম্পর্কিত নিবন্ধ</h2>
+      <h2>{t.related}</h2>
       <ul class="article-list">
         {related.map((a) => (
           <li>
-            <a href={`${base}wiki/${a.slug}/`}>{a.data.title}</a>
+            <a href={articleHref(a.slug)}>{a.data.title}</a>
             <div class="desc">{a.data.description}</div>
           </li>
         ))}
@@ -150,18 +165,18 @@ const jsonLd = {
     </section>
   )}
 
-  <nav class="prev-next" aria-label="আগের ও পরের নিবন্ধ">
+  <nav class="prev-next" aria-label={t.prevNextLabel}>
     {prevArticle ? (
-      <a class="prev" href={`${base}wiki/${prevArticle.slug}/`}>← আগের: {prevArticle.data.title}</a>
+      <a class="prev" href={articleHref(prevArticle.slug)}>← {t.prev}: {prevArticle.data.title}</a>
     ) : (
       <span></span>
     )}
     {nextArticle && (
-      <a class="next" href={`${base}wiki/${nextArticle.slug}/`}>পরের: {nextArticle.data.title} →</a>
+      <a class="next" href={articleHref(nextArticle.slug)}>{t.next}: {nextArticle.data.title} →</a>
     )}
   </nav>
 
-  <script is:inline define:vars={{ slug: article.slug, title, description }}>
+  <script is:inline define:vars={{ slug: article.slug, title, description, labels: { copied: t.copied, bookmark: t.bookmark, bookmarked: t.bookmarked } }}>
     // ---- Share / copy link ----
     async function copyText(text) {
       try {
@@ -180,7 +195,7 @@ const jsonLd = {
     copyBtn?.addEventListener('click', async () => {
       await copyText(window.location.href);
       const original = copyBtn.textContent;
-      copyBtn.textContent = '✓ কপি হয়েছে!';
+      copyBtn.textContent = labels.copied;
       setTimeout(() => { copyBtn.textContent = original; }, 2000);
     });
 
@@ -194,7 +209,7 @@ const jsonLd = {
       }
     });
 
-    // ---- Bookmark (localStorage) ----
+    // ---- Bookmark (localStorage, shared across languages) ----
     const BOOKMARK_KEY = 'sk-bookmarks';
     function getBookmarks() {
       try { return JSON.parse(localStorage.getItem(BOOKMARK_KEY)) || []; }
@@ -204,7 +219,7 @@ const jsonLd = {
     function syncBookmarkBtn() {
       if (!bookmarkBtn) return;
       const saved = getBookmarks().includes(slug);
-      bookmarkBtn.textContent = saved ? '⭐ বুকমার্ক করা হয়েছে' : '🔖 বুকমার্ক করুন';
+      bookmarkBtn.textContent = saved ? labels.bookmarked : labels.bookmark;
       bookmarkBtn.classList.toggle('active', saved);
     }
     bookmarkBtn?.addEventListener('click', () => {

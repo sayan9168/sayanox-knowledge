@@ -1,0 +1,39 @@
+---
+/**
+ * "All articles" content for one language, grouped by category.
+ */
+import { getCollection } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+import { articlesIn, groupByCategory, sortByTitle, articleHref, langHome } from '../lib/wiki';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const articles = articlesIn(await getCollection('wiki'), lang);
+const byCat = groupByCategory(articles);
+const categories = Object.keys(byCat).sort((a, b) => a.localeCompare(b, t.sortLocale));
+const home = langHome(lang);
+---
+
+<h1>{t.allArticlesTitle}</h1>
+<p>{t.articleCount(articles.length)} · {categories.length} {t.categories}</p>
+
+{categories.map((cat) => (
+  <section>
+    <h2>{cat}</h2>
+    <ul class="article-list">
+      {sortByTitle(byCat[cat], lang).map((a) => (
+        <li>
+          <a href={articleHref(a.slug)}>{a.data.title}</a>
+          <div class="desc">{a.data.description}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}
+
+<p style="margin-top:1.5rem;">
+  <a href={home}>{t.backToHome}</a>
+</p>

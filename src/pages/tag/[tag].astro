@@ -1,44 +1,34 @@
 ---
 /**
- * Tag listing page.
- * One static page per unique tag found in the content collection.
+ * Bengali tag listing pages — one static page per Bengali tag.
+ * English tag pages live under /en/tag/.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListView from '../../components/ListView.astro';
 import { getCollection } from 'astro:content';
+import { ui } from '../../i18n/ui';
+import { articlesIn, sortByTitle, langHome } from '../../lib/wiki';
 
 export async function getStaticPaths() {
-  const articles = await getCollection('wiki');
+  const articles = articlesIn(await getCollection('wiki'), 'bn');
   const tags = [...new Set(articles.flatMap((a) => a.data.tags))];
-  return tags.map((tag) => ({
-    params: { tag },
-    props: { tag }
-  }));
+  return tags.map((tag) => ({ params: { tag }, props: { tag } }));
 }
 
 const { tag } = Astro.props;
-const all = await getCollection('wiki');
-const articles = all
-  .filter((a) => a.data.tags.includes(tag))
-  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'bn'));
-
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const t = ui.bn;
+const articles = sortByTitle(
+  articlesIn(await getCollection('wiki'), 'bn').filter((a) => a.data.tags.includes(tag)),
+  'bn'
+);
 ---
 
-<BaseLayout title={`ট্যাগ: ${tag}`} description={`"${tag}" ট্যাগের সব নিবন্ধ`}>
-  <h1>ট্যাগ: {tag}</h1>
-  <p>{articles.length} টি নিবন্ধ</p>
-
-  <ul class="article-list">
-    {articles.map((a) => (
-      <li>
-        <a href={`${base}wiki/${a.slug}/`}>{a.data.title}</a>
-        <div class="desc">{a.data.description}</div>
-      </li>
-    ))}
-  </ul>
-
-  <p style="margin-top:1.5rem;">
-    <a href={`${base}tags/`}>← সব ট্যাগ</a> ·
-    <a href={base}>হোম</a>
-  </p>
+<BaseLayout title={t.tagTitle(tag)} description={t.tagDesc(tag)} lang="bn">
+  <ListView
+    lang="bn"
+    heading={t.tagTitle(tag)}
+    articles={articles}
+    backHref={`${langHome('bn')}tags/`}
+    backLabel={t.backToTags}
+  />
 </BaseLayout>

@@ -1,27 +1,34 @@
 ---
 /**
- * Client-side full-text search powered by Pagefind.
+ * Client-side full-text search powered by Pagefind (per-language index).
  * - Lazy-loads the Pagefind index on first focus
  * - Debounced input, keyboard navigation (↑/↓/Enter/Esc)
  * - Ctrl/Cmd+K shortcut to focus, supports ?q= deep links
- * The index is generated at build time into /pagefind/.
- * Works completely offline after the first load.
+ * Pagefind builds one index per <html lang>, so bn and en pages search their own language.
  */
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'bn' } = Astro.props;
+const t = ui[lang];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const labels = { noResult: t.searchNoResult, count: t.searchCount };
 ---
 
 <div id="search" data-pagefind-ignore>
   <input
     type="search"
     id="search-input"
-    placeholder="অনুসন্ধান করুন... (Ctrl+K)"
-    aria-label="জ্ঞানকোষ অনুসন্ধান"
+    placeholder={t.searchPlaceholder}
+    aria-label={t.searchLabel}
     autocomplete="off"
   />
   <div id="search-results" hidden></div>
 </div>
 
-<script is:inline define:vars={{ base }}>
+<script is:inline define:vars={{ base, labels }}>
   let pagefind = null;
   let loaded = false;
   let debounceTimer = null;
@@ -42,6 +49,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     }
   }
 
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
   async function runSearch(rawQuery) {
     const q = (rawQuery || '').trim();
     if (!q) {
@@ -52,23 +63,22 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     await loadPagefind();
     if (!pagefind) return;
     const search = await pagefind.search(q);
-    const results = await Promise.all(
-      search.results.slice(0, 8).map((r) => r.data())
-    );
+    const results = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
 
     if (results.length === 0) {
-      resultsEl.innerHTML = `<p class="no-result">কোনো ফলাফল পাওয়া যায়নি</p>`;
+      resultsEl.innerHTML = `<p class="no-result">${escapeHtml(labels.noResult)}</p>`;
     } else {
       const hits = results
         .map(
           (r) =>
-            `<a href="${r.url}" class="search-hit">
-              <strong>${r.meta?.title || r.url}</strong>
+            `<a href="${escapeHtml(r.url)}" class="search-hit">
+              <strong>${escapeHtml(r.meta?.title || r.url)}</strong>
               <span>${r.excerpt || ''}</span>
             </a>`
         )
         .join('');
-      resultsEl.innerHTML = `<p class="search-count">${results.length}টি ফলাফল পাওয়া গেছে</p>${hits}`;
+      const countText = labels.count.replace('{n}', results.length);
+      resultsEl.innerHTML = `<p class="search-count">${escapeHtml(countText)}</p>${hits}`;
     }
     resultsEl.hidden = false;
   }
@@ -113,7 +123,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     }
   });
 
-  // Deep link support: /?q=বাংলা
+  // Deep link support: ?q=...
   const initialQ = new URLSearchParams(window.location.search).get('q');
   if (initialQ && input) {
     input.value = initialQ;

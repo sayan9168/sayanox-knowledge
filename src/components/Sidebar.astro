@@ -1,39 +1,32 @@
 ---
 /**
- * Auto-generated navigation grouped by category.
- * Reads the entire wiki content collection at build time.
+ * Auto-generated navigation grouped by category, for one language.
  */
 import { getCollection } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+import { articlesIn, groupByCategory, sortByTitle, articleHref } from '../lib/wiki';
 
-const allArticles = await getCollection('wiki');
-
-// Group by category
-const byCategory = allArticles.reduce((acc, article) => {
-  const cat = article.data.category;
-  if (!acc[cat]) acc[cat] = [];
-  acc[cat].push(article);
-  return acc;
-}, {} as Record<string, typeof allArticles>);
-
-// Sort categories and articles alphabetically (Bengali-aware)
-const categories = Object.keys(byCategory).sort((a, b) => a.localeCompare(b, 'bn'));
-for (const cat of categories) {
-  byCategory[cat].sort((a, b) => a.data.title.localeCompare(b.data.title, 'bn'));
+interface Props {
+  lang?: Lang;
 }
+const { lang = 'bn' } = Astro.props;
+const t = ui[lang];
 
+const articles = articlesIn(await getCollection('wiki'), lang);
+const byCat = groupByCategory(articles);
+const categories = Object.keys(byCat).sort((a, b) => a.localeCompare(b, t.sortLocale));
 const currentPath = Astro.url.pathname;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <aside class="sidebar" id="sidebar">
-  <h3>বিষয়সমূহ</h3>
+  <h3>{t.categories}</h3>
   {categories.map((cat) => (
     <div>
       <h3 style="font-size:0.85rem;margin-top:0.8rem;">{cat}</h3>
       <ul>
-        {byCategory[cat].map((article) => {
-          const href = `${base}wiki/${article.slug}/`;
-          const isActive = currentPath.includes(`/wiki/${article.slug}`);
+        {sortByTitle(byCat[cat], lang).map((article) => {
+          const href = articleHref(article.slug);
+          const isActive = currentPath.includes(`/wiki/${article.slug}/`);
           return (
             <li>
               <a href={href} class={isActive ? 'active' : ''}>

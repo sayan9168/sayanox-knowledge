@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TagsView from '../../../components/TagsView.astro';
+import { ui } from '../../../i18n/ui';
+import { BASE } from '../../../lib/wiki';
+---
+
+<BaseLayout title={ui.en.tagsTitle} description={ui.en.tagsDesc} lang="en" altHref={`${BASE}tags/`}>
+  <TagsView lang="en" />
+</BaseLayout>
