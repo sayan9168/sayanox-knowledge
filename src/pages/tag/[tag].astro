@@ -1,0 +1,34 @@
+---
+/**
+ * Bengali tag listing pages — one static page per Bengali tag.
+ * English tag pages live under /en/tag/.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListView from '../../components/ListView.astro';
+import { getCollection } from 'astro:content';
+import { ui } from '../../i18n/ui';
+import { articlesIn, sortByTitle, langHome } from '../../lib/wiki';
+
+export async function getStaticPaths() {
+  const articles = articlesIn(await getCollection('wiki'), 'bn');
+  const tags = [...new Set(articles.flatMap((a) => a.data.tags))];
+  return tags.map((tag) => ({ params: { tag }, props: { tag } }));
+}
+
+const { tag } = Astro.props;
+const t = ui.bn;
+const articles = sortByTitle(
+  articlesIn(await getCollection('wiki'), 'bn').filter((a) => a.data.tags.includes(tag)),
+  'bn'
+);
+---
+
+<BaseLayout title={t.tagTitle(tag)} description={t.tagDesc(tag)} lang="bn">
+  <ListView
+    lang="bn"
+    heading={t.tagTitle(tag)}
+    articles={articles}
+    backHref={`${langHome('bn')}tags/`}
+    backLabel={t.backToTags}
+  />
+</BaseLayout>

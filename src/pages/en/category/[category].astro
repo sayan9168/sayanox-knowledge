@@ -1,0 +1,35 @@
+---
+/**
+ * English category pages — one static page per English category, under /en/category/.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ListView from '../../../components/ListView.astro';
+import { getCollection } from 'astro:content';
+import { ui } from '../../../i18n/ui';
+import { articlesIn, sortByTitle, langHome, altCategoryHref } from '../../../lib/wiki';
+
+export async function getStaticPaths() {
+  const articles = articlesIn(await getCollection('wiki'), 'en');
+  const categories = [...new Set(articles.map((a) => a.data.category))];
+  return categories.map((category) => ({ params: { category }, props: { category } }));
+}
+
+const { category } = Astro.props;
+const all = await getCollection('wiki');
+const t = ui.en;
+const articles = sortByTitle(
+  articlesIn(all, 'en').filter((a) => a.data.category === category),
+  'en'
+);
+const altHref = altCategoryHref(category, 'en', all);
+---
+
+<BaseLayout title={t.categoryTitle(category)} description={t.categoryDesc(category)} lang="en" altHref={altHref}>
+  <ListView
+    lang="en"
+    heading={category}
+    articles={articles}
+    backHref={langHome('en')}
+    backLabel={t.backToHome}
+  />
+</BaseLayout>

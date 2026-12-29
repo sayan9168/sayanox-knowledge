@@ -1,0 +1,40 @@
+---
+/**
+ * Tag cloud for one language.
+ */
+import { getCollection } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+import { articlesIn, langHome } from '../lib/wiki';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const articles = articlesIn(await getCollection('wiki'), lang);
+
+const counts = new Map<string, number>();
+for (const a of articles) {
+  for (const tg of a.data.tags) counts.set(tg, (counts.get(tg) ?? 0) + 1);
+}
+// Most-used first, then alphabetical in the language's collation
+const tags = [...counts.entries()].sort(
+  (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], t.sortLocale)
+);
+const home = langHome(lang);
+---
+
+<h1>{t.tagsTitle}</h1>
+<p>{t.tagCount(tags.length)}</p>
+
+<div class="tag-cloud">
+  {tags.map(([tag, count]) => (
+    <a class="tag" href={`${home}tag/${encodeURIComponent(tag)}/`}>
+      {tag} <span>({count})</span>
+    </a>
+  ))}
+</div>
+
+<p style="margin-top:1.5rem;">
+  <a href={home}>{t.backToHome}</a>
+</p>

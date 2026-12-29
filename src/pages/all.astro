@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AllView from '../components/AllView.astro';
+import { ui } from '../i18n/ui';
+import { BASE } from '../lib/wiki';
+---
+
+<BaseLayout title={ui.bn.allArticlesTitle} description={ui.bn.allArticlesDesc} lang="bn" altHref={`${BASE}en/all/`}>
+  <AllView lang="bn" />
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+/**
+ * Generic article list used by category and tag pages.
+ */
+import { ui, type Lang } from '../i18n/ui';
+import { articleHref, type Article } from '../lib/wiki';
+
+interface Props {
+  lang: Lang;
+  heading: string;
+  articles: Article[];
+  backHref: string;
+  backLabel: string;
+}
+const { lang, heading, articles, backHref, backLabel } = Astro.props;
+const t = ui[lang];
+---
+
+<h1>{heading}</h1>
+<p>{t.articleCount(articles.length)}</p>
+
+<ul class="article-list">
+  {articles.map((a) => (
+    <li>
+      <a href={articleHref(a.slug)}>{a.data.title}</a>
+      <div class="desc">{a.data.description}</div>
+    </li>
+  ))}
+</ul>
+
+<p style="margin-top:1.5rem;">
+  <a href={backHref}>{backLabel}</a>
+</p>

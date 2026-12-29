@@ -1,10 +1,14 @@
 ---
 /**
- * Layout for individual wiki articles.
- * Renders title, last-updated date, tags, optional TOC, and the Markdown body.
+ * Layout for individual wiki articles (bn or en).
+ * Breadcrumbs, title, meta (date, reading time, word count), action buttons
+ * (share / copy / bookmark / print / font size / edit), tags, TOC with
+ * scroll-spy, body, related articles, prev/next, and a link to the other-language version.
  */
 import BaseLayout from './BaseLayout.astro';
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { ui, counterpartSlug } from '../i18n/ui';
+import { articlesIn, articleHref, langHome, sortByTitle } from '../lib/wiki';
 
 interface Props {
   article: CollectionEntry<'wiki'>;
@@ -13,32 +17,123 @@ interface Props {
 
 const { article, headings = [] } = Astro.props;
 const { title, description, updated, tags, category } = article.data;
-const base = import.meta.env.BASE_URL;
+const lang = article.data.lang;
+const t = ui[lang];
+const home = langHome(lang);
+const categoryHref = `${home}category/${encodeURIComponent(category)}/`;
 
-const formattedDate = updated.toLocaleDateString('bn-BD', {
+const formattedDate = updated.toLocaleDateString(t.dateLocale, {
   year: 'numeric',
   month: 'long',
   day: 'numeric'
 });
+
+// Reading time estimate (Bengali ~180 wpm, English ~220 wpm)
+const plainText = (article.body ?? '')
+  .replace(/[#>*`[\]()!|\\-]/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+const wordCount = plainText ? plainText.split(' ').length : 0;
+const readingMinutes = Math.max(1, Math.ceil(wordCount / (lang === 'en' ? 220 : 180)));
+
+// Prev / next + related — within the same language
+const all = await getCollection('wiki');
+const pool = articlesIn(all, lang);
+const siblings = sortByTitle(
+  pool.filter((a) => a.data.category === category),
+  lang
+);
+const siblingIndex = siblings.findIndex((a) => a.slug === article.slug);
+const prevArticle = siblingIndex > 0 ? siblings[siblingIndex - 1] : null;
+const nextArticle =
+  siblingIndex >= 0 && siblingIndex < siblings.length - 1 ? siblings[siblingIndex + 1] : null;
+
+const related = pool
+  .filter((a) => a.slug !== article.slug)
+  .map((a) => {
+    let score = a.data.category === category ? 2 : 0;
+    score += a.data.tags.filter((tg) => tags.includes(tg)).length;
+    return { article: a, score };
+  })
+  .filter((x) => x.score > 0)
+  .sort((x, y) => y.score - x.score)
+  .slice(0, 3)
+  .map((x) => x.article);
+
+// Same article in the other language (if it exists)
+const counterpart = all.find((a) => a.slug === counterpartSlug(article.slug)) ?? null;
+
+// "Edit on GitHub" deep link
+const editUrl = `https://github.com/sayan9168/sayanox-knowledge/blob/main/src/content/wiki/${article.slug}.md`;
+
+// Article structured data (JSON-LD)
+const site = Astro.site;
+const articleUrl = site ? new URL(articleHref(article.slug), site).href : undefined;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  dateModified: updated.toISOString(),
+  inLanguage: lang,
+  url: articleUrl,
+  articleSection: category,
+  keywords: tags.join(', '),
+  author: { '@type': 'Organization', name: 'Sayanox Knowledge', url: site?.href },
+  publisher: { '@type': 'Organization', name: 'Sayanox Knowledge', url: site?.href }
+};
+const altHref = counterpart ? articleHref(counterpart.slug) : undefined;
+const bannerText = lang === 'bn' ? ui.bn.readInEnglish : ui.en.readInBengali;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} ogType="article" jsonLd={jsonLd} lang={lang} altHref={altHref}>
+  <nav class="breadcrumbs" aria-label={t.breadcrumb}>
+    <a href={home}>{t.home}</a>
+    <span aria-hidden="true">/</span>
+    <a href={categoryHref}>{category}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{title}</span>
+  </nav>
+
   <article>
     <h1>{title}</h1>
 
+    {counterpart && (
+      <a class="lang-banner" href={articleHref(counterpart.slug)} hreflang={lang === 'bn' ? 'en' : 'bn'} lang={lang === 'bn' ? 'en' : 'bn'}>
+        {bannerText}
+      </a>
+    )}
+
     <div class="article-meta">
-      <span>বিষয়: <a href={`${base}category/${encodeURIComponent(category)}/`}>{category}</a></span>
-      <span>সর্বশেষ হালনাগাদ: {formattedDate}</span>
-      {tags.length > 0 && (
-        <div class="tags">
-          {tags.map((t) => <span class="tag">{t}</span>)}
-        </div>
-      )}
+      <span>{t.categoryLabel}: <a href={categoryHref}>{category}</a></span>
+      <span>{t.lastUpdated}: {formattedDate}</span>
+      <span>{t.readingTime(readingMinutes)}</span>
+      <span>{t.words(wordCount)}</span>
     </div>
 
+    <div class="article-actions" data-pagefind-ignore>
+      <button type="button" id="share-btn">{t.share}</button>
+      <button type="button" id="copy-link-btn">{t.copyLink}</button>
+      <button type="button" id="bookmark-btn">{t.bookmark}</button>
+      <button type="button" id="print-btn">{t.print}</button>
+      <span class="font-size-controls">
+        <button type="button" id="font-dec" aria-label={t.fontSmall} title={t.fontSmall}>A−</button>
+        <button type="button" id="font-inc" aria-label={t.fontLarge} title={t.fontLarge}>A+</button>
+      </span>
+      <a class="edit-link" href={editUrl} target="_blank" rel="noopener">{t.editOnGitHub}</a>
+    </div>
+
+    {tags.length > 0 && (
+      <div class="tags" style="margin-bottom:1rem;">
+        {tags.map((tg) => (
+          <a class="tag" href={`${home}tag/${encodeURIComponent(tg)}/`}>{tg}</a>
+        ))}
+      </div>
+    )}
+
     {headings.length > 0 && (
-      <nav class="toc" aria-label="সূচিপত্র">
-        <strong>সূচিপত্র</strong>
+      <nav class="toc" aria-label={t.toc}>
+        <strong>{t.toc}</strong>
         <ul>
           {headings
             .filter((h) => h.depth >= 2 && h.depth <= 3)
@@ -55,4 +150,120 @@ const formattedDate = updated.toLocaleDateString('bn-BD', {
       <slot />
     </div>
   </article>
+
+  {related.length > 0 && (
+    <section class="related">
+      <h2>{t.related}</h2>
+      <ul class="article-list">
+        {related.map((a) => (
+          <li>
+            <a href={articleHref(a.slug)}>{a.data.title}</a>
+            <div class="desc">{a.data.description}</div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <nav class="prev-next" aria-label={t.prevNextLabel}>
+    {prevArticle ? (
+      <a class="prev" href={articleHref(prevArticle.slug)}>← {t.prev}: {prevArticle.data.title}</a>
+    ) : (
+      <span></span>
+    )}
+    {nextArticle && (
+      <a class="next" href={articleHref(nextArticle.slug)}>{t.next}: {nextArticle.data.title} →</a>
+    )}
+  </nav>
+
+  <script is:inline define:vars={{ slug: article.slug, title, description, labels: { copied: t.copied, bookmark: t.bookmark, bookmarked: t.bookmarked } }}>
+    // ---- Share / copy link ----
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch {}
+        ta.remove();
+      }
+    }
+
+    const copyBtn = document.getElementById('copy-link-btn');
+    copyBtn?.addEventListener('click', async () => {
+      await copyText(window.location.href);
+      const original = copyBtn.textContent;
+      copyBtn.textContent = labels.copied;
+      setTimeout(() => { copyBtn.textContent = original; }, 2000);
+    });
+
+    const shareBtn = document.getElementById('share-btn');
+    shareBtn?.addEventListener('click', async () => {
+      const data = { title, text: description, url: window.location.href };
+      if (navigator.share) {
+        try { await navigator.share(data); } catch {}
+      } else {
+        copyBtn?.click();
+      }
+    });
+
+    // ---- Bookmark (localStorage, shared across languages) ----
+    const BOOKMARK_KEY = 'sk-bookmarks';
+    function getBookmarks() {
+      try { return JSON.parse(localStorage.getItem(BOOKMARK_KEY)) || []; }
+      catch { return []; }
+    }
+    const bookmarkBtn = document.getElementById('bookmark-btn');
+    function syncBookmarkBtn() {
+      if (!bookmarkBtn) return;
+      const saved = getBookmarks().includes(slug);
+      bookmarkBtn.textContent = saved ? labels.bookmarked : labels.bookmark;
+      bookmarkBtn.classList.toggle('active', saved);
+    }
+    bookmarkBtn?.addEventListener('click', () => {
+      let list = getBookmarks();
+      list = list.includes(slug) ? list.filter((s) => s !== slug) : [...list, slug];
+      localStorage.setItem(BOOKMARK_KEY, JSON.stringify(list));
+      syncBookmarkBtn();
+    });
+    syncBookmarkBtn();
+
+    // ---- Print ----
+    document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+
+    // ---- Font size (14–20px, persisted) ----
+    function currentFontSize() {
+      return parseInt(getComputedStyle(document.documentElement).fontSize, 10) || 16;
+    }
+    function setFontSize(px) {
+      const clamped = Math.min(20, Math.max(14, px));
+      document.documentElement.style.fontSize = clamped + 'px';
+      localStorage.setItem('sk-font-size', String(clamped));
+    }
+    document.getElementById('font-inc')?.addEventListener('click', () => setFontSize(currentFontSize() + 1));
+    document.getElementById('font-dec')?.addEventListener('click', () => setFontSize(currentFontSize() - 1));
+
+    // ---- TOC scroll-spy ----
+    const tocLinks = [...document.querySelectorAll('.toc a')];
+    const headingEls = tocLinks
+      .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+      .filter(Boolean);
+    if (headingEls.length > 0) {
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              tocLinks.forEach((a) =>
+                a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id)
+              );
+            }
+          });
+        },
+        { rootMargin: '-80px 0px -70% 0px' }
+      );
+      headingEls.forEach((h) => spy.observe(h));
+    }
+  </script>
 </BaseLayout>
