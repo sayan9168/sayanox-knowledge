@@ -21,7 +21,7 @@ const articles = all
   .filter((a) => a.data.category === category)
   .sort((a, b) => a.data.title.localeCompare(b.data.title, 'bn'));
 
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <BaseLayout title={`${category} — বিষয়`} description={`${category} বিষয়ের সব নিবন্ধ`}>

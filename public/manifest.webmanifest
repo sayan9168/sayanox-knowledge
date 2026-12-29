@@ -1,0 +1,19 @@
+{
+  "name": "Sayanox Knowledge",
+  "short_name": "Sayanox",
+  "description": "বাংলা-প্রথম মুক্ত স্থির জ্ঞানকোষ — কোনো ডাটাবেস বা সার্ভার ছাড়াই",
+  "lang": "bn",
+  "start_url": "/sayanox-knowledge/",
+  "scope": "/sayanox-knowledge/",
+  "display": "standalone",
+  "background_color": "#f8f9fa",
+  "theme_color": "#1a1a1b",
+  "icons": [
+    {
+      "src": "/sayanox-knowledge/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

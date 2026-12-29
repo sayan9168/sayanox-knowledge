@@ -1,27 +1,54 @@
 ---
 /**
  * Base layout used by every page.
- * Contains header (logo + search + theme toggle), optional sidebar slot,
- * main content slot, and footer with CC BY-SA notice.
+ * Header (logo + search + random article + theme toggle), optional sidebar,
+ * main content, footer. Also includes SEO meta tags, JSON-LD structured
+ * data, a reading progress bar, back-to-top button, and font-size restore.
  */
 import '../styles/global.css';
 import SearchBox from '../components/SearchBox.astro';
 import Sidebar from '../components/Sidebar.astro';
+import { getCollection } from 'astro:content';
 
 interface Props {
   title?: string;
   description?: string;
   showSidebar?: boolean;
+  ogType?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
   title = 'Sayanox Knowledge',
   description = 'বাংলা-প্রথম মুক্ত স্থির জ্ঞানকোষ — কোনো ডাটাবেস বা সার্ভার ছাড়াই',
-  showSidebar = true
+  showSidebar = true,
+  ogType = 'website',
+  jsonLd
 } = Astro.props;
 
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const fullTitle = title === 'Sayanox Knowledge' ? title : `${title} — Sayanox Knowledge`;
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site).href : Astro.url.href;
+const ogImage = site ? new URL(`${base}favicon.svg`, site).href : `${base}favicon.svg`;
+const homeUrl = site ? new URL(base, site).href : base;
+
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Sayanox Knowledge',
+  url: homeUrl,
+  inLanguage: 'bn',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${homeUrl}?q={search_term_string}`,
+    'query-input': 'required name=search_term_string'
+  }
+};
+
+// URLs for the "random article" button
+const allArticles = await getCollection('wiki');
+const randomUrls = allArticles.map((a) => `${base}wiki/${a.slug}/`);
 ---
 
 <!doctype html>
@@ -31,7 +58,24 @@ const fullTitle = title === 'Sayanox Knowledge' ? title : `${title} — Sayanox 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fa" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a1b" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title="Sayanox Knowledge RSS" href={`${base}rss.xml`} />
+    <!-- Open Graph / Twitter cards -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Sayanox Knowledge" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="bn_BD" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <!-- Bengali-friendly fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,7 +84,10 @@ const fullTitle = title === 'Sayanox Knowledge' ? title : `${title} — Sayanox 
       rel="stylesheet"
     />
     <title>{fullTitle}</title>
-    <!-- Prevent flash of wrong theme -->
+    <!-- Structured data -->
+    <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <!-- Prevent flash of wrong theme / font size -->
     <script is:inline>
       (function () {
         const saved = localStorage.getItem('theme');
@@ -48,10 +95,15 @@ const fullTitle = title === 'Sayanox Knowledge' ? title : `${title} — Sayanox 
         if (saved === 'dark' || (!saved && prefersDark)) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
+        const fontSize = localStorage.getItem('sk-font-size');
+        if (fontSize) {
+          document.documentElement.style.fontSize = fontSize + 'px';
+        }
       })();
     </script>
   </head>
   <body>
+    <div id="reading-progress" aria-hidden="true"></div>
     <header class="site-header">
       <a href={base} class="logo">Sayanox Knowledge</a>
 
@@ -65,6 +117,14 @@ const fullTitle = title === 'Sayanox Knowledge' ? title : `${title} — Sayanox 
           ☰
         </button>
         <SearchBox />
+        <button
+          class="random-btn"
+          id="random-article"
+          aria-label="যেকোনো নিবন্ধ পড়ুন"
+          title="যেকোনো নিবন্ধ (র‍্যান্ডম)"
+        >
+          🎲
+        </button>
         <button
           class="theme-toggle"
           id="theme-toggle"
@@ -90,12 +150,18 @@ const fullTitle = title === 'Sayanox Knowledge' ? title : `${title} — Sayanox 
       </p>
       <p style="margin-top:0.4rem;">
         <a href={`${base}`}>হোম</a> ·
+        <a href={`${base}all/`}>সব নিবন্ধ</a> ·
+        <a href={`${base}tags/`}>ট্যাগসমূহ</a> ·
+        <a href={`${base}rss.xml`}>RSS</a> ·
+        <a href={`${base}sitemap.xml`}>সাইটম্যাপ</a> ·
         <a href="https://github.com/sayan9168/sayanox-knowledge" target="_blank" rel="noopener">GitHub</a> ·
         <a href={`${base}wiki/sayanox-knowledge/`}>প্রকল্প সম্পর্কে</a>
       </p>
     </footer>
 
-    <script is:inline>
+    <button id="back-to-top" aria-label="উপরে যান" title="উপরে যান">↑</button>
+
+    <script is:inline define:vars={{ randomUrls }}>
       // Theme toggle
       const toggle = document.getElementById('theme-toggle');
       toggle?.addEventListener('click', () => {
@@ -115,6 +181,30 @@ const fullTitle = title === 'Sayanox Knowledge' ? title : `${title} — Sayanox 
       const sidebar = document.getElementById('sidebar');
       sidebarToggle?.addEventListener('click', () => {
         sidebar?.classList.toggle('open');
+      });
+
+      // Random article
+      const randomBtn = document.getElementById('random-article');
+      randomBtn?.addEventListener('click', () => {
+        if (randomUrls.length > 0) {
+          window.location.href = randomUrls[Math.floor(Math.random() * randomUrls.length)];
+        }
+      });
+
+      // Reading progress bar + back-to-top visibility
+      const progress = document.getElementById('reading-progress');
+      const backToTop = document.getElementById('back-to-top');
+      function onScroll() {
+        const doc = document.documentElement;
+        const total = doc.scrollHeight - doc.clientHeight;
+        const pct = total > 0 ? (doc.scrollTop / total) * 100 : 0;
+        if (progress) progress.style.width = pct + '%';
+        backToTop?.classList.toggle('visible', doc.scrollTop > 400);
+      }
+      document.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      backToTop?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     </script>
   </body>

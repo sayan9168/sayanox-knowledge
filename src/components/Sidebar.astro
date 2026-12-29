@@ -22,7 +22,7 @@ for (const cat of categories) {
 }
 
 const currentPath = Astro.url.pathname;
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <aside class="sidebar" id="sidebar">

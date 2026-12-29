@@ -1,0 +1,46 @@
+---
+/**
+ * "All articles" page — every article grouped by category.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('wiki');
+
+const byCategory = articles.reduce((acc, a) => {
+  const c = a.data.category;
+  if (!acc[c]) acc[c] = [];
+  acc[c].push(a);
+  return acc;
+}, {} as Record<string, typeof articles>);
+
+const categories = Object.keys(byCategory).sort((a, b) => a.localeCompare(b, 'bn'));
+for (const cat of categories) {
+  byCategory[cat].sort((a, b) => a.data.title.localeCompare(b.data.title, 'bn'));
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<BaseLayout title="সব নিবন্ধ" description="Sayanox Knowledge-এর সব নিবন্ধের তালিকা">
+  <h1>সব নিবন্ধ</h1>
+  <p>{articles.length} টি নিবন্ধ · {categories.length} টি বিষয়</p>
+
+  {categories.map((cat) => (
+    <section>
+      <h2>{cat}</h2>
+      <ul class="article-list">
+        {byCategory[cat].map((a) => (
+          <li>
+            <a href={`${base}wiki/${a.slug}/`}>{a.data.title}</a>
+            <div class="desc">{a.data.description}</div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <p style="margin-top:1.5rem;">
+    <a href={base}>← হোমে ফিরে যান</a>
+  </p>
+</BaseLayout>

@@ -1,17 +1,20 @@
 ---
 /**
  * Client-side full-text search powered by Pagefind.
+ * - Lazy-loads the Pagefind index on first focus
+ * - Debounced input, keyboard navigation (↑/↓/Enter/Esc)
+ * - Ctrl/Cmd+K shortcut to focus, supports ?q= deep links
  * The index is generated at build time into /pagefind/.
  * Works completely offline after the first load.
  */
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <div id="search" data-pagefind-ignore>
   <input
     type="search"
     id="search-input"
-    placeholder="অনুসন্ধান করুন..."
+    placeholder="অনুসন্ধান করুন... (Ctrl+K)"
     aria-label="জ্ঞানকোষ অনুসন্ধান"
     autocomplete="off"
   />
@@ -19,9 +22,12 @@ const base = import.meta.env.BASE_URL;
 </div>
 
 <script is:inline define:vars={{ base }}>
-  // Load Pagefind only when the user focuses the search box (lazy)
   let pagefind = null;
   let loaded = false;
+  let debounceTimer = null;
+
+  const input = document.getElementById('search-input');
+  const resultsEl = document.getElementById('search-results');
 
   async function loadPagefind() {
     if (loaded) return;
@@ -32,22 +38,19 @@ const base = import.meta.env.BASE_URL;
       pagefind = await pf.default;
       await pagefind.init();
     } catch (e) {
-      console.warn("Pagefind not available yet. Run a full build first.", e);
+      console.warn('Pagefind not available yet. Run a full build first.', e);
     }
   }
 
-  const input = document.getElementById("search-input");
-  const resultsEl = document.getElementById("search-results");
-
-  input?.addEventListener("focus", loadPagefind);
-
-  input?.addEventListener("input", async (e) => {
-    const q = e.target.value.trim();
-    if (!q || !pagefind) {
+  async function runSearch(rawQuery) {
+    const q = (rawQuery || '').trim();
+    if (!q) {
       resultsEl.hidden = true;
-      resultsEl.innerHTML = "";
+      resultsEl.innerHTML = '';
       return;
     }
+    await loadPagefind();
+    if (!pagefind) return;
     const search = await pagefind.search(q);
     const results = await Promise.all(
       search.results.slice(0, 8).map((r) => r.data())
@@ -56,25 +59,66 @@ const base = import.meta.env.BASE_URL;
     if (results.length === 0) {
       resultsEl.innerHTML = `<p class="no-result">কোনো ফলাফল পাওয়া যায়নি</p>`;
     } else {
-      resultsEl.innerHTML = results
+      const hits = results
         .map(
           (r) =>
             `<a href="${r.url}" class="search-hit">
               <strong>${r.meta?.title || r.url}</strong>
-              <span>${r.excerpt || ""}</span>
+              <span>${r.excerpt || ''}</span>
             </a>`
         )
-        .join("");
+        .join('');
+      resultsEl.innerHTML = `<p class="search-count">${results.length}টি ফলাফল পাওয়া গেছে</p>${hits}`;
     }
     resultsEl.hidden = false;
+  }
+
+  input?.addEventListener('focus', loadPagefind);
+
+  input?.addEventListener('input', (e) => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => runSearch(e.target.value), 150);
+  });
+
+  // Keyboard navigation through results
+  input?.addEventListener('keydown', (e) => {
+    const links = [...resultsEl.querySelectorAll('.search-hit')];
+    if (links.length === 0) return;
+    const idx = links.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      (links[idx + 1] || links[0]).focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      (links[idx - 1] || links[links.length - 1]).focus();
+    } else if (e.key === 'Escape') {
+      resultsEl.hidden = true;
+      input.blur();
+    }
+  });
+
+  // Ctrl/Cmd+K focuses the search box from anywhere on the page
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      input?.focus();
+      input?.select();
+    }
   });
 
   // Close results when clicking outside
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest("#search")) {
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#search')) {
       resultsEl.hidden = true;
     }
   });
+
+  // Deep link support: /?q=বাংলা
+  const initialQ = new URLSearchParams(window.location.search).get('q');
+  if (initialQ && input) {
+    input.value = initialQ;
+    runSearch(initialQ);
+  }
 </script>
 
 <style>
@@ -92,6 +136,13 @@ const base = import.meta.env.BASE_URL;
     overflow-y: auto;
     z-index: 200;
   }
+  .search-count {
+    padding: 0.5rem 0.85rem;
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
   .search-hit {
     display: block;
     padding: 0.6rem 0.85rem;
@@ -102,8 +153,13 @@ const base = import.meta.env.BASE_URL;
   .search-hit:last-child {
     border-bottom: none;
   }
-  .search-hit:hover {
+  .search-hit:hover,
+  .search-hit:focus-visible {
     background: var(--sidebar-bg);
+  }
+  .search-hit:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
   }
   .search-hit strong {
     display: block;
@@ -114,6 +170,15 @@ const base = import.meta.env.BASE_URL;
     font-size: 0.82rem;
     color: var(--text-muted);
     margin-top: 0.15rem;
+  }
+  .search-hit mark {
+    background: #fff3a3;
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+  [data-theme='dark'] .search-hit mark {
+    background: #665c1a;
   }
   .no-result {
     padding: 0.75rem;

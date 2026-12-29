@@ -1,6 +1,7 @@
 ---
 /**
- * Home page — lists categories and recent articles.
+ * Home page — stats, featured article of the day, categories,
+ * recent articles, and the reader's bookmarked articles.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
@@ -22,7 +23,18 @@ const recent = [...articles].sort(
   (a, b) => b.data.updated.valueOf() - a.data.updated.valueOf()
 ).slice(0, 6);
 
-const base = import.meta.env.BASE_URL;
+// Stats
+const allTags = [...new Set(articles.flatMap((a) => a.data.tags))];
+
+// Featured article of the day — deterministic per day
+const sortedBySlug = [...articles].sort((a, b) => a.slug.localeCompare(b.slug));
+const now = new Date();
+const startOfYear = new Date(now.getFullYear(), 0, 0).getTime();
+const dayOfYear = Math.floor((now.getTime() - startOfYear) / 86400000);
+const featured = sortedBySlug.length > 0 ? sortedBySlug[dayOfYear % sortedBySlug.length] : null;
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const bookmarkMap = Object.fromEntries(articles.map((a) => [a.slug, a.data.title]));
 ---
 
 <BaseLayout title="Sayanox Knowledge" description="বাংলা-প্রথম মুক্ত স্থির জ্ঞানকোষ">
@@ -31,6 +43,28 @@ const base = import.meta.env.BASE_URL;
     বাংলা ভাষায় মুক্ত, সহজে সম্পাদনযোগ্য জ্ঞানকোষ। কোনো ডাটাবেস বা সার্ভারের প্রয়োজন নেই —
     সব নিবন্ধ মার্কডাউন ফাইল এবং GitHub Pages-এ বিনামূল্যে হোস্ট হয়।
   </p>
+
+  <div class="stats-row">
+    <div class="stat"><strong>{articles.length}</strong><span>নিবন্ধ</span></div>
+    <div class="stat"><strong>{categories.length}</strong><span>বিষয়</span></div>
+    <div class="stat"><strong>{allTags.length}</strong><span>ট্যাগ</span></div>
+  </div>
+
+  {featured && (
+    <div class="featured-card">
+      <span class="label">আজকের নিবন্ধ</span>
+      <h3 style="margin-top:0.3rem;">
+        <a href={`${base}wiki/${featured.slug}/`}>{featured.data.title}</a>
+      </h3>
+      <p style="margin:0.3rem 0;">{featured.data.description}</p>
+      <span style="font-size:0.85rem;color:var(--text-muted);">{featured.data.category}</span>
+    </div>
+  )}
+
+  <section id="bookmarks-section" hidden>
+    <h2>আপনার বুকমার্কসমূহ</h2>
+    <ul class="article-list" id="bookmarks-list"></ul>
+  </section>
 
   <h2>বিষয়সমূহ</h2>
   <div class="category-grid">
@@ -51,4 +85,25 @@ const base = import.meta.env.BASE_URL;
       </li>
     ))}
   </ul>
+
+  <p style="margin-top:1.5rem;">
+    <a href={`${base}all/`}>সব নিবন্ধ দেখুন →</a> ·
+    <a href={`${base}tags/`}>ট্যাগসমূহ →</a>
+  </p>
+
+  <script is:inline define:vars={{ bookmarkMap, base }}>
+    // Show the reader's bookmarked articles (stored in localStorage)
+    const BOOKMARK_KEY = 'sk-bookmarks';
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem(BOOKMARK_KEY)) || []; } catch {}
+    const valid = list.filter((s) => bookmarkMap[s]);
+    const section = document.getElementById('bookmarks-section');
+    const ul = document.getElementById('bookmarks-list');
+    if (section && ul && valid.length > 0) {
+      section.hidden = false;
+      ul.innerHTML = valid
+        .map((s) => `<li><a href="${base}wiki/${s}/">${bookmarkMap[s]}</a></li>`)
+        .join('');
+    }
+  </script>
 </BaseLayout>

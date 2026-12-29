@@ -5,7 +5,7 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <BaseLayout title="পাতা পাওয়া যায়নি" description="৪০৪ — পাতা পাওয়া যায়নি" showSidebar={false}>
