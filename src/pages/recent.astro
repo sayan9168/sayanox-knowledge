@@ -1,0 +1,37 @@
+---
+/**
+ * "সাম্প্রতিক পরিবর্তন" — bangla articles ordered by last update.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { ui } from '../i18n/ui';
+import { articlesIn, articleHref, BASE } from '../lib/wiki';
+
+const t = ui.bn;
+const articles = articlesIn(await getCollection('wiki'), 'bn').sort(
+  (a, b) => b.data.updated.valueOf() - a.data.updated.valueOf()
+);
+const history = 'https://github.com/sayan9168/sayanox-knowledge/commits/main/src/content/wiki';
+---
+
+<BaseLayout title="সাম্প্রতিক পরিবর্তন" description="সর্বশেষ হালনাগাদ হওয়া নিবন্ধসমূহ" lang="bn">
+  <h1>সাম্প্রতিক পরিবর্তন</h1>
+  <p>
+    সর্বশেষ হালনাগাদের তারিখ অনুযায়ী সাজানো। বিস্তারিত সম্পাদনার ইতিহাস দেখতে{' '}
+    <a href={history} target="_blank" rel="noopener">GitHub-এর কমিট ইতিহাস</a> দেখুন।
+  </p>
+  <ul class="article-list">
+    {articles.map((a) => (
+      <li>
+        <a href={articleHref(a.slug)}>{a.data.title}</a>
+        <span class="recent-date">
+          {a.data.updated.toLocaleDateString(t.dateLocale, { year: 'numeric', month: 'long', day: 'numeric' })}
+        </span>
+        <div class="desc">{a.data.description}</div>
+      </li>
+    ))}
+  </ul>
+  <p style="margin-top:1.5rem;">
+    <a href={`${BASE}contribute/`}>← অবদান রাখুন</a>
+  </p>
+</BaseLayout>

@@ -665,3 +665,180 @@ a.tag:hover {
 html[lang='en'] body {
   letter-spacing: 0.005em;
 }
+
+/* ============================================================
+   Wikipedia-style article chrome: tabs, infobox, stub notice,
+   article footer, contribute pages
+   ============================================================ */
+.wiki-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  margin: 0 0 0.75rem;
+  flex-wrap: wrap;
+}
+.wiki-tabs .tab {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.9rem;
+  color: var(--link);
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  margin-bottom: -1px;
+  background: transparent;
+}
+.wiki-tabs .tab:hover {
+  background: var(--sidebar-bg);
+  text-decoration: none;
+}
+.wiki-tabs .tab.active {
+  color: var(--text);
+  background: var(--bg-card);
+  border-color: var(--border);
+  font-weight: 600;
+}
+
+.stub-notice {
+  background: var(--sidebar-bg);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.92rem;
+  margin: 0 0 1rem;
+}
+
+/* Infobox: floats right on wide screens, stacks on mobile */
+.infobox {
+  float: right;
+  width: 290px;
+  margin: 0 0 1rem 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--sidebar-bg);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  overflow: hidden;
+}
+.infobox-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  text-align: center;
+  padding: 0.6rem;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+}
+.infobox table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.infobox th,
+.infobox td {
+  padding: 0.4rem 0.6rem;
+  vertical-align: top;
+  border-top: 1px solid var(--border);
+  text-align: left;
+}
+.infobox th {
+  width: 40%;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.article-footer {
+  clear: both;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.article-footer p {
+  margin: 0.4rem 0;
+}
+
+@media (max-width: 768px) {
+  .infobox {
+    float: none;
+    width: 100%;
+    margin: 0 0 1rem;
+  }
+}
+
+/* Contribute page */
+.contrib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.9rem;
+  margin: 1.25rem 0;
+}
+.contrib-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: var(--sidebar-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  color: var(--text);
+}
+.contrib-card span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.contrib-card:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.steps li {
+  margin: 0.4rem 0;
+}
+.content pre {
+  background: var(--code-bg);
+  padding: 1rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  font-size: 0.85rem;
+}
+
+/* Wanted + recent lists */
+.wanted-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.wanted-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.wanted-btn {
+  font-size: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.25rem 0.6rem;
+  white-space: nowrap;
+}
+.wanted-btn:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.recent-date {
+  margin-left: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Footer nav rows wrap nicely */
+.site-footer p {
+  line-height: 1.9;
+}
+
+.home-cta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0;
+}

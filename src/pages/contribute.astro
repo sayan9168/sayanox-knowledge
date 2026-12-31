@@ -1,0 +1,82 @@
+---
+/**
+ * "অবদান রাখুন" — how anyone can contribute, without knowing code.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BASE } from '../lib/wiki';
+
+const repo = 'https://github.com/sayan9168/sayanox-knowledge';
+const template = `---
+title: "নিবন্ধের শিরোনাম"
+description: "এক লাইনে সংক্ষিপ্ত বর্ণনা"
+category: "ইতিহাস"          # ইতিহাস, ব্যক্তিত্ব, সাহিত্য, ভাষা, প্রকৃতি, বিজ্ঞান, প্রযুক্তি, স্থান, সংস্কৃতি
+updated: 2026-12-29
+tags: ["ট্যাগ১", "ট্যাগ২"]
+lang: bn
+stub: false                  # শুধু অসম্পূর্ণ হলে true
+infobox:                     # ঐচ্ছিক — ডান পাশের তথ্যবক্স
+  জন্ম: "..."
+  স্থান: "..."
+---
+
+নিবন্ধের মূল লেখা এখানে। ## দিয়ে নতুন অধ্যায় শুরু হয়।
+
+## এটিও দেখুন
+
+- [অন্য একটি নিবন্ধ](${BASE}wiki/bangla-bhasha/)`;
+---
+
+<BaseLayout title="অবদান রাখুন" description="কীভাবে Sayanox Knowledge-এ নিবন্ধ লিখবেন ও সম্পাদনা করবেন" lang="bn">
+  <h1>অবদান রাখুন</h1>
+  <p>
+    Sayanox Knowledge উইকিপিডিয়ার মতোই সবার লেখা নিয়ে গড়ে ওঠে। কোডের জ্ঞান না থাকলেও
+    আপনি GitHub-এর ওয়েব ইন্টারফেস দিয়ে সরাসরি নিবন্ধ লিখতে বা সংশোধন করতে পারেন।
+  </p>
+
+  <div class="contrib-grid">
+    <a class="contrib-card" href={`${repo}/new/main/src/content/wiki`} target="_blank" rel="noopener">
+      <strong>➕ নতুন নিবন্ধ লিখুন</strong>
+      <span>নতুন ফাইল তৈরি করে লেখা জমা দিন</span>
+    </a>
+    <a class="contrib-card" href={`${repo}/issues/new?template=new-article.yml`} target="_blank" rel="noopener">
+      <strong>💡 বিষয়ের অনুরোধ</strong>
+      <span>যে বিষয়ে নিবন্ধ চান, তা জানান</span>
+    </a>
+    <a class="contrib-card" href={`${BASE}wanted/`}>
+      <strong>📝 চাহিদাভিত্তিক নিবন্ধ</strong>
+      <span>অসম্পূর্ণ নিবন্ধ ও প্রস্তাবিত বিষয়</span>
+    </a>
+    <a class="contrib-card" href={`${repo}/issues/new?template=edit-article.yml`} target="_blank" rel="noopener">
+      <strong>✎ ভুল সংশোধন</strong>
+      <span>বানান, তথ্য বা উৎসের ভুল জানান</span>
+    </a>
+  </div>
+
+  <h2>ধাপে ধাপে: নতুন নিবন্ধ</h2>
+  <ol class="steps">
+    <li>GitHub-এ লগইন করুন (একটি বিনামূল্যের অ্যাকাউন্ট যথেষ্ট)।</li>
+    <li>উপরের "নতুন নিবন্ধ লিখুন" বোতামে ক্লিক করুন। ফাইলের নাম দিন, যেমন <code>পহেলা-বৈশাখ.md</code>।</li>
+    <li>নিচের ছাঁচ (টেমপ্লেট) কপি করে শুরুতে বসান এবং লেখা লিখুন।</li>
+    <li>পাতার নিচে "Propose new file" / "Commit new file" চাপুন। GitHub নিজেই একটি পুল রিকোয়েস্ট তৈরি করবে।</li>
+    <li>একজন সম্পাদক পর্যালোচনা করে জমা দিলে নিবন্ধটি সাইটে যুক্ত হবে।</li>
+  </ol>
+
+  <h2>নিবন্ধের ছাঁচ (টেমপ্লেট)</h2>
+  <pre><code>{template}</code></pre>
+
+  <h2>ভালো নিবন্ধের নিয়ম</h2>
+  <ul>
+    <li><strong>নিরপেক্ষ দৃষ্টিভঙ্গি:</strong> তথ্য দিন, মতামত নয়।</li>
+    <li><strong>উৎস দিন:</strong> বিশ্বাসযোগ্য বই, প্রবন্ধ বা ওয়েবসাইটের উল্লেখ যোগ করুন।</li>
+    <li><strong>সহজ বাংলা:</strong> বাক্য ছোট রাখুন, প্রয়োজনে পরিভাষা ব্যাখ্যা করুন।</li>
+    <li><strong>অসম্পূর্ণ হলে জানান:</strong> নিবন্ধ অসম্পূর্ণ হলে <code>stub: true</code> দিন, যাতে অন্যরা সাহায্য করতে পারেন।</li>
+    <li><strong>এটিও দেখুন:</strong> সম্পর্কিত নিবন্ধের লিংক দিন।</li>
+  </ul>
+
+  <h2>আরও জানতে</h2>
+  <p>
+    পূর্ণ নির্দেশিকা: <a href={`${repo}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener">CONTRIBUTING.md</a> ·
+    সাম্প্রতিক পরিবর্তন: <a href={`${BASE}recent/`}>দেখুন</a> ·
+    সব পরিবর্তনের ইতিহাস: <a href={`${repo}/commits/main`} target="_blank" rel="noopener">GitHub-এ</a>
+  </p>
+</BaseLayout>

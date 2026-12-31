@@ -1,0 +1,56 @@
+---
+/**
+ * "চাহিদাভিত্তিক নিবন্ধ" — stub articles that need help, plus requested topics.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { articlesIn, articleHref, sortByTitle, BASE } from '../lib/wiki';
+import { wantedTopics } from '../data/wanted';
+
+const stubs = sortByTitle(
+  articlesIn(await getCollection('wiki'), 'bn').filter((a) => a.data.stub),
+  'bn'
+);
+const repo = 'https://github.com/sayan9168/sayanox-knowledge';
+---
+
+<BaseLayout title="চাহিদাভিত্তিক নিবন্ধ" description="যে নিবন্ধগুলো অসম্পূর্ণ বা যেগুলোর অনুরোধ এসেছে" lang="bn">
+  <h1>চাহিদাভিত্তিক নিবন্ধ</h1>
+  <p>
+    এই পাতায় সেই নিবন্ধগুলো আছে যেগুলো অসম্পূর্ণ (স্টাব) বা যেগুলো লেখার অনুরোধ এসেছে।
+    এখান থেকে যেকোনো একটি বেছে নিয়ে সম্পূর্ণ করতে পারেন।
+  </p>
+
+  <h2>অসম্পূর্ণ নিবন্ধ ({stubs.length})</h2>
+  {stubs.length > 0 ? (
+    <ul class="article-list">
+      {stubs.map((a) => (
+        <li>
+          <a href={articleHref(a.slug)}>{a.data.title}</a>
+          <div class="desc">
+            {a.data.description} ·{' '}
+            <a href={`${repo}/edit/main/src/content/wiki/${a.slug}.md`} target="_blank" rel="noopener">সম্পূর্ণ করুন ✎</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>এখন কোনো অসম্পূর্ণ নিবন্ধ নেই। দারুণ!</p>
+  )}
+
+  <h2>প্রস্তাবিত বিষয় ({wantedTopics.length})</h2>
+  <ul class="wanted-list">
+    {wantedTopics.map((topic) => (
+      <li>
+        <span>{topic}</span>
+        <a class="wanted-btn" href={`${repo}/issues/new?template=new-article.yml&title=${encodeURIComponent('[নিবন্ধ] ' + topic)}`} target="_blank" rel="noopener">
+          নিবন্ধ লিখুন
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <p style="margin-top:1.5rem;">
+    <a href={`${BASE}contribute/`}>← অবদান রাখুন</a>
+  </p>
+</BaseLayout>
