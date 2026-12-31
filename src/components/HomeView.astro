@@ -33,6 +33,13 @@ const home = langHome(lang);
 <h1>{t.heroTitle}</h1>
 <p>{t.heroText}</p>
 
+{lang === 'bn' && (
+  <p class="home-cta">
+    <a class="contrib-card" href={`${home}contribute/`}><strong>✍️ আপনিও লিখুন</strong><span>অবদান রাখার সহজ পথ</span></a>
+    <a class="contrib-card" href={`${home}wanted/`}><strong>📝 অসম্পূর্ণ নিবন্ধ</strong><span>সাহায্য দরকার এমন নিবন্ধ</span></a>
+  </p>
+)}
+
 <div class="stats-row">
   <div class="stat"><strong>{articles.length}</strong><span>{t.statsArticles}</span></div>
   <div class="stat"><strong>{categories.length}</strong><span>{t.statsCategories}</span></div>

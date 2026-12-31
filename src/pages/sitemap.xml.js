@@ -14,6 +14,10 @@ export async function GET(context) {
     urls.push(`  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`);
   };
 
+  add(`${base}contribute/`);
+  add(`${base}recent/`);
+  add(`${base}wanted/`);
+
   for (const lang of ['bn', 'en']) {
     const home = base + (lang === 'en' ? 'en/' : '');
     const articles = all.filter((a) => a.data.lang === lang);

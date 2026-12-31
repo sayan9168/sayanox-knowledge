@@ -18,7 +18,11 @@ const wiki = defineCollection({
     category: z.string(),
     updated: z.coerce.date(),
     tags: z.array(z.string()).default([]),
-    lang: z.enum(['bn', 'en']).default('bn')
+    lang: z.enum(['bn', 'en']).default('bn'),
+    /** Short stub: shows a "help expand this" notice and appears on /wanted/ */
+    stub: z.boolean().default(false),
+    /** Optional Wikipedia-style infobox: label → value */
+    infobox: z.record(z.string()).optional()
   })
 });
 

@@ -8,7 +8,8 @@
 import BaseLayout from './BaseLayout.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { ui, counterpartSlug } from '../i18n/ui';
-import { articlesIn, articleHref, langHome, sortByTitle } from '../lib/wiki';
+import { articlesIn, articleHref, langHome, sortByTitle, BASE } from '../lib/wiki';
+const base = BASE;
 
 interface Props {
   article: CollectionEntry<'wiki'>;
@@ -64,7 +65,16 @@ const related = pool
 const counterpart = all.find((a) => a.slug === counterpartSlug(article.slug)) ?? null;
 
 // "Edit on GitHub" deep link
-const editUrl = `https://github.com/sayan9168/sayanox-knowledge/blob/main/src/content/wiki/${article.slug}.md`;
+const repoUrl = 'https://github.com/sayan9168/sayanox-knowledge';
+const srcPath = `src/content/wiki/${article.slug}.md`;
+const editUrl = `${repoUrl}/edit/main/${srcPath}`;
+const historyUrl = `${repoUrl}/commits/main/${srcPath}`;
+const talkUrl = `${repoUrl}/issues?q=${encodeURIComponent(`"${title}"`)}`;
+const infobox = article.data.infobox;
+const stub = article.data.stub;
+const tabLabels = lang === 'en'
+  ? { article: 'Article', talk: 'Discussion', edit: 'Edit', history: 'History' }
+  : { article: 'নিবন্ধ', talk: 'আলোচনা', edit: 'সম্পাদনা', history: 'ইতিহাস' };
 
 // Article structured data (JSON-LD)
 const site = Astro.site;
@@ -96,7 +106,33 @@ const bannerText = lang === 'bn' ? ui.bn.readInEnglish : ui.en.readInBengali;
   </nav>
 
   <article>
+    <nav class="wiki-tabs" aria-label="নিবন্ধ ট্যাব" data-pagefind-ignore>
+      <span class="tab active">{tabLabels.article}</span>
+      <a class="tab" href={talkUrl} target="_blank" rel="noopener">{tabLabels.talk}</a>
+      <a class="tab" href={editUrl} target="_blank" rel="noopener">{tabLabels.edit}</a>
+      <a class="tab" href={historyUrl} target="_blank" rel="noopener">{tabLabels.history}</a>
+    </nav>
+
     <h1>{title}</h1>
+
+    {stub && (
+      <div class="stub-notice" data-pagefind-ignore>
+        📝 এই নিবন্ধটি অসম্পূর্ণ (স্টাব)।{' '}
+        <a href={editUrl} target="_blank" rel="noopener">আপনি সাহায্য করতে পারেন ✎</a> ·{' '}
+        <a href={`${base}wanted/`}>আরও অসম্পূর্ণ নিবন্ধ</a>
+      </div>
+    )}
+
+    {infobox && (
+      <aside class="infobox" data-pagefind-ignore>
+        <div class="infobox-title">{title}</div>
+        <table>
+          {Object.entries(infobox).map(([k, v]) => (
+            <tr><th>{k}</th><td>{v}</td></tr>
+          ))}
+        </table>
+      </aside>
+    )}
 
     {counterpart && (
       <a class="lang-banner" href={articleHref(counterpart.slug)} hreflang={lang === 'bn' ? 'en' : 'bn'} lang={lang === 'bn' ? 'en' : 'bn'}>
@@ -149,6 +185,19 @@ const bannerText = lang === 'bn' ? ui.bn.readInEnglish : ui.en.readInBengali;
     <div class="prose">
       <slot />
     </div>
+
+    <footer class="article-footer" data-pagefind-ignore>
+      <p class="contrib-cta">
+        এই নিবন্ধটি উন্নত করতে <a href={editUrl} target="_blank" rel="noopener">সম্পাদনা করুন</a>
+        বা <a href={`${base}contribute/`}>অবদান রাখুন</a>।
+      </p>
+      <p class="last-edited">
+        {t.lastUpdated}: {formattedDate} · <a href={historyUrl} target="_blank" rel="noopener">সম্পাদনার ইতিহাস</a>
+      </p>
+      <p class="categories-line">
+        বিষয়শ্রেণি: <a href={categoryHref}>{category}</a>
+      </p>
+    </footer>
   </article>
 
   {related.length > 0 && (
