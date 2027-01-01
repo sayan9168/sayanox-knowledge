@@ -1,34 +1,33 @@
 ---
-title: "কাজী নজরুল ইসলাম"
-description: "বিদ্রোহী কবি, বাংলাদেশের জাতীয় কবি ও সাম্য-স্বাধীনতার কবি"
-category: "ব্যক্তিত্ব"
+title: "Kazi Nazrul Islam"
+description: "Rebel poet and national poet of Bangladesh, known for his work on equality and freedom"
+category: "People"
 updated: 2026-12-29
-tags: ["নজরুল", "কবিতা", "সাহিত্য", "বাংলাদেশ", "গান"]
-lang: bn
+tags: ["Nazrul", "Poetry", "Literature", "Bangladesh", "Songs"]
 stub: false
 infobox:
-  জন্ম: "২৪ মে ১৮৯৯, চুরুলিয়া, বর্ধমান (বর্তমান ভারত)"
-  মৃত্যু: "২৯ আগস্ট ১৯৭৬, ঢাকা"
-  পেশা: "কবি, গীতিকার, সাংবাদিক, সুরকার"
-  উল্লেখযোগ্য কাজ: "বিদ্রোহী, অগ্নিবীণা, সাম্যবাদী"
-  উপাধি: "বিদ্রোহী কবি, জাতীয় কবি (বাংলাদেশ)"
+  Born: "24 May 1899, Churulia, Bardhaman (present-day India)"
+  Died: "29 August 1976, Dhaka"
+  Occupation: "Poet, lyricist, journalist, composer"
+  Notable works: "Bidrohi (The Rebel), Agnibina, Samyabadi, Sarbahara"
+  Titles: "Rebel Poet; National Poet of Bangladesh"
 ---
 
-কাজী নজরুল ইসলাম (১৮৯৯–১৯৭৬) বাংলা সাহিত্যের একজন প্রধান কবি। তাঁর কবিতা ও গান অন্যায়, শোষণ ও সাম্প্রদায়িকতার বিরুদ্ধে প্রতিবাদের স্বর হিসেবে পরিচিত। তিনি বাংলাদেশের জাতীয় কবি।
+Kazi Nazrul Islam (1899–1976) was a major Bengali poet. His poems and songs are known as voices of protest against injustice, exploitation and communalism. He is the national poet of Bangladesh.
 
-## জীবন
+## Life
 
-তিনি পশ্চিম বর্ধমান জেলার চুরুলিয়া গ্রামে জন্মগ্রহণ করেন। প্রথম বিশ্বযুদ্ধের সময় তিনি সেনাবাহিনীতে ছিলেন। পরে কলকাতায় সাংবাদিকতা ও সাহিত্যচর্চায় যুক্ত হন।
+He was born in the village of Churulia in what is now Bardhaman district, West Bengal. During the First World War he served in the army. Afterwards he worked as a journalist and writer in Calcutta.
 
-## সাহিত্যকর্ম
+## Literary work
 
-১৯২২ সালে প্রকাশিত *বিদ্রোহী* কবিতা তাঁকে ব্যাপক পরিচিতি এনে দেয়। *অগ্নিবীণা*, *সাম্যবাদী* ও *সর্বহারা* তাঁর উল্লেখযোগ্য কাব্যগ্রন্থ। তিনি প্রায় তিন হাজার গান রচনা ও সুরারোপ করেন, যা *নজরুলগীতি* নামে পরিচিত।
+His poem *Bidrohi* (The Rebel), published in 1922, made him famous. *Agnibina*, *Samyabadi* and *Sarbahara* are among his other major poetry collections. He wrote and composed about three thousand songs, which are known as *Nazrulgeeti*.
 
-## পরবর্তী জীবন
+## Later life
 
-১৯৭২ সালে বাংলাদেশ সরকার তাঁকে জাতীয় কবির মর্যাদা দেয়। শেষজীবনে দীর্ঘ অসুস্থতার পর ১৯৭৬ সালে ঢাকায় তাঁর মৃত্যু হয়। ঢাকায় তাঁকে সমাহিত করা হয়।
+In 1972 the government of Bangladesh declared him the national poet. After a long illness in his later years, he died in Dhaka in 1976, and he was buried there.
 
-## এটিও দেখুন
+## See also
 
-- [রবীন্দ্রনাথ ঠাকুর](/sayanox-knowledge/wiki/rabindranath-tagore/)
-- [বাংলা ভাষা](/sayanox-knowledge/wiki/bangla-bhasha/)
+- [Rabindranath Tagore](/sayanox-knowledge/wiki/rabindranath-tagore/)
+- [Bangla Language](/sayanox-knowledge/wiki/bangla-bhasha/)

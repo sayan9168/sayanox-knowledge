@@ -1,20 +1,21 @@
 ---
 /**
- * Friendly Bengali 404 page.
- * GitHub Pages will serve this for unknown routes after a full build.
+ * Friendly 404 page.
+ * GitHub Pages serves this for unknown routes after a full build.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../i18n/ui';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
-<BaseLayout title="পাতা পাওয়া যায়নি" description="৪০৪ — পাতা পাওয়া যায়নি" showSidebar={false}>
+<BaseLayout title={ui.notFoundTitle} description={ui.notFoundDesc} showSidebar={false}>
   <div class="not-found">
-    <h1>৪০৪</h1>
-    <p style="font-size:1.2rem;">দুঃখিত, আপনি যে পাতাটি খুঁজছেন তা পাওয়া যায়নি।</p>
+    <h1>404</h1>
+    <p style="font-size:1.2rem;">{ui.notFoundText}</p>
     <p>
-      <a href={base}>হোম পেজে ফিরে যান</a>
-      অথবা উপরের অনুসন্ধান বক্স ব্যবহার করুন।
+      <a href={base}>{ui.notFoundHome}</a>
+      {ui.notFoundSearch}
     </p>
   </div>
 </BaseLayout>

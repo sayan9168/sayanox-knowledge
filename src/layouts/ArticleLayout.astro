@@ -1,15 +1,15 @@
 ---
 /**
- * Layout for individual wiki articles (bn or en).
- * Breadcrumbs, title, meta (date, reading time, word count), action buttons
- * (share / copy / bookmark / print / font size / edit), tags, TOC with
- * scroll-spy, body, related articles, prev/next, and a link to the other-language version.
+ * Layout for individual wiki articles.
+ * Wikipedia-style tabs, infobox, stub notice, breadcrumbs, title, meta
+ * (category, date, reading time, word count), action buttons (share, copy
+ * link, bookmark, print, font size, edit), tags, table of contents with
+ * scroll-spy, body, related articles, prev/next, and a contribution footer.
  */
 import BaseLayout from './BaseLayout.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { ui, counterpartSlug } from '../i18n/ui';
-import { articlesIn, articleHref, langHome, sortByTitle, BASE } from '../lib/wiki';
-const base = BASE;
+import { ui } from '../i18n/ui';
+import { BASE, articleHref, sortByTitle } from '../lib/wiki';
 
 interface Props {
   article: CollectionEntry<'wiki'>;
@@ -17,11 +17,10 @@ interface Props {
 }
 
 const { article, headings = [] } = Astro.props;
-const { title, description, updated, tags, category } = article.data;
-const lang = article.data.lang;
-const t = ui[lang];
-const home = langHome(lang);
-const categoryHref = `${home}category/${encodeURIComponent(category)}/`;
+const { title, description, updated, tags, category, infobox, stub } = article.data;
+const t = ui;
+const base = BASE;
+const categoryHref = `${base}category/${encodeURIComponent(category)}/`;
 
 const formattedDate = updated.toLocaleDateString(t.dateLocale, {
   year: 'numeric',
@@ -29,27 +28,23 @@ const formattedDate = updated.toLocaleDateString(t.dateLocale, {
   day: 'numeric'
 });
 
-// Reading time estimate (Bengali ~180 wpm, English ~220 wpm)
+// Reading time estimate (~220 words per minute)
 const plainText = (article.body ?? '')
   .replace(/[#>*`[\]()!|\\-]/g, ' ')
   .replace(/\s+/g, ' ')
   .trim();
 const wordCount = plainText ? plainText.split(' ').length : 0;
-const readingMinutes = Math.max(1, Math.ceil(wordCount / (lang === 'en' ? 220 : 180)));
+const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
 
-// Prev / next + related — within the same language
+// Prev / next within the same category, and related articles
 const all = await getCollection('wiki');
-const pool = articlesIn(all, lang);
-const siblings = sortByTitle(
-  pool.filter((a) => a.data.category === category),
-  lang
-);
+const siblings = sortByTitle(all.filter((a) => a.data.category === category));
 const siblingIndex = siblings.findIndex((a) => a.slug === article.slug);
 const prevArticle = siblingIndex > 0 ? siblings[siblingIndex - 1] : null;
 const nextArticle =
   siblingIndex >= 0 && siblingIndex < siblings.length - 1 ? siblings[siblingIndex + 1] : null;
 
-const related = pool
+const related = all
   .filter((a) => a.slug !== article.slug)
   .map((a) => {
     let score = a.data.category === category ? 2 : 0;
@@ -61,20 +56,13 @@ const related = pool
   .slice(0, 3)
   .map((x) => x.article);
 
-// Same article in the other language (if it exists)
-const counterpart = all.find((a) => a.slug === counterpartSlug(article.slug)) ?? null;
-
-// "Edit on GitHub" deep link
+// GitHub links for the Wikipedia-style tabs
 const repoUrl = 'https://github.com/sayan9168/sayanox-knowledge';
 const srcPath = `src/content/wiki/${article.slug}.md`;
 const editUrl = `${repoUrl}/edit/main/${srcPath}`;
 const historyUrl = `${repoUrl}/commits/main/${srcPath}`;
 const talkUrl = `${repoUrl}/issues?q=${encodeURIComponent(`"${title}"`)}`;
-const infobox = article.data.infobox;
-const stub = article.data.stub;
-const tabLabels = lang === 'en'
-  ? { article: 'Article', talk: 'Discussion', edit: 'Edit', history: 'History' }
-  : { article: 'নিবন্ধ', talk: 'আলোচনা', edit: 'সম্পাদনা', history: 'ইতিহাস' };
+const tabLabels = { article: 'Article', talk: 'Discussion', edit: 'Edit', history: 'History' };
 
 // Article structured data (JSON-LD)
 const site = Astro.site;
@@ -85,20 +73,18 @@ const jsonLd = {
   headline: title,
   description,
   dateModified: updated.toISOString(),
-  inLanguage: lang,
+  inLanguage: 'en',
   url: articleUrl,
   articleSection: category,
   keywords: tags.join(', '),
   author: { '@type': 'Organization', name: 'Sayanox Knowledge', url: site?.href },
   publisher: { '@type': 'Organization', name: 'Sayanox Knowledge', url: site?.href }
 };
-const altHref = counterpart ? articleHref(counterpart.slug) : undefined;
-const bannerText = lang === 'bn' ? ui.bn.readInEnglish : ui.en.readInBengali;
 ---
 
-<BaseLayout title={title} description={description} ogType="article" jsonLd={jsonLd} lang={lang} altHref={altHref}>
+<BaseLayout title={title} description={description} ogType="article" jsonLd={jsonLd}>
   <nav class="breadcrumbs" aria-label={t.breadcrumb}>
-    <a href={home}>{t.home}</a>
+    <a href={base}>{t.home}</a>
     <span aria-hidden="true">/</span>
     <a href={categoryHref}>{category}</a>
     <span aria-hidden="true">/</span>
@@ -106,7 +92,7 @@ const bannerText = lang === 'bn' ? ui.bn.readInEnglish : ui.en.readInBengali;
   </nav>
 
   <article>
-    <nav class="wiki-tabs" aria-label="নিবন্ধ ট্যাব" data-pagefind-ignore>
+    <nav class="wiki-tabs" aria-label="Article tabs" data-pagefind-ignore>
       <span class="tab active">{tabLabels.article}</span>
       <a class="tab" href={talkUrl} target="_blank" rel="noopener">{tabLabels.talk}</a>
       <a class="tab" href={editUrl} target="_blank" rel="noopener">{tabLabels.edit}</a>
@@ -117,9 +103,9 @@ const bannerText = lang === 'bn' ? ui.bn.readInEnglish : ui.en.readInBengali;
 
     {stub && (
       <div class="stub-notice" data-pagefind-ignore>
-        📝 এই নিবন্ধটি অসম্পূর্ণ (স্টাব)।{' '}
-        <a href={editUrl} target="_blank" rel="noopener">আপনি সাহায্য করতে পারেন ✎</a> ·{' '}
-        <a href={`${base}wanted/`}>আরও অসম্পূর্ণ নিবন্ধ</a>
+        📝 This article is incomplete (a stub).{' '}
+        <a href={editUrl} target="_blank" rel="noopener">You can help ✎</a> ·{' '}
+        <a href={`${base}wanted/`}>More incomplete articles</a>
       </div>
     )}
 
@@ -132,12 +118,6 @@ const bannerText = lang === 'bn' ? ui.bn.readInEnglish : ui.en.readInBengali;
           ))}
         </table>
       </aside>
-    )}
-
-    {counterpart && (
-      <a class="lang-banner" href={articleHref(counterpart.slug)} hreflang={lang === 'bn' ? 'en' : 'bn'} lang={lang === 'bn' ? 'en' : 'bn'}>
-        {bannerText}
-      </a>
     )}
 
     <div class="article-meta">
@@ -162,7 +142,7 @@ const bannerText = lang === 'bn' ? ui.bn.readInEnglish : ui.en.readInBengali;
     {tags.length > 0 && (
       <div class="tags" style="margin-bottom:1rem;">
         {tags.map((tg) => (
-          <a class="tag" href={`${home}tag/${encodeURIComponent(tg)}/`}>{tg}</a>
+          <a class="tag" href={`${base}tag/${encodeURIComponent(tg)}/`}>{tg}</a>
         ))}
       </div>
     )}
@@ -188,14 +168,14 @@ const bannerText = lang === 'bn' ? ui.bn.readInEnglish : ui.en.readInBengali;
 
     <footer class="article-footer" data-pagefind-ignore>
       <p class="contrib-cta">
-        এই নিবন্ধটি উন্নত করতে <a href={editUrl} target="_blank" rel="noopener">সম্পাদনা করুন</a>
-        বা <a href={`${base}contribute/`}>অবদান রাখুন</a>।
+        To improve this article, <a href={editUrl} target="_blank" rel="noopener">edit it on GitHub</a>
+        or <a href={`${base}contribute/`}>learn how to contribute</a>.
       </p>
       <p class="last-edited">
-        {t.lastUpdated}: {formattedDate} · <a href={historyUrl} target="_blank" rel="noopener">সম্পাদনার ইতিহাস</a>
+        {t.lastUpdated}: {formattedDate} · <a href={historyUrl} target="_blank" rel="noopener">Edit history</a>
       </p>
       <p class="categories-line">
-        বিষয়শ্রেণি: <a href={categoryHref}>{category}</a>
+        Category: <a href={categoryHref}>{category}</a>
       </p>
     </footer>
   </article>
@@ -258,7 +238,7 @@ const bannerText = lang === 'bn' ? ui.bn.readInEnglish : ui.en.readInBengali;
       }
     });
 
-    // ---- Bookmark (localStorage, shared across languages) ----
+    // ---- Bookmark (localStorage) ----
     const BOOKMARK_KEY = 'sk-bookmarks';
     function getBookmarks() {
       try { return JSON.parse(localStorage.getItem(BOOKMARK_KEY)) || []; }

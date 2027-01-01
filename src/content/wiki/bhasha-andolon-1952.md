@@ -1,34 +1,33 @@
 ---
-title: "ভাষা আন্দোলন ১৯৫২"
-description: "বাংলাকে রাষ্ট্রভাষার মর্যাদা দেওয়ার দাবিতে ১৯৫২ সালের আন্দোলন ও একুশে ফেব্রুয়ারি"
-category: "ইতিহাস"
+title: "Language Movement of 1952"
+description: "The 1952 movement in East Pakistan demanding Bangla be made a state language, and the origin of International Mother Language Day"
+category: "History"
 updated: 2026-12-29
-tags: ["ভাষা আন্দোলন", "একুশে ফেব্রুয়ারি", "বাংলাদেশ", "ইতিহাস", "বাংলা"]
-lang: bn
+tags: ["Language Movement", "Mother Language Day", "Bangladesh", "History", "Bangla"]
 stub: false
 infobox:
-  সময়কাল: "১৯৪৮–১৯৫৬ (মূল ঘটনা ১৯৫২)"
-  স্থান: "ঢাকা, পূর্ব পাকিস্তান"
-  দাবি: "বাংলাকে রাষ্ট্রভাষার মর্যাদা"
-  ফলাফল: "১৯৫৬ সালের সংবিধানে বাংলা রাষ্ট্রভাষা হিসেবে স্বীকৃতি"
-  স্মরণ: "২১ ফেব্রুয়ারি, আন্তর্জাতিক মাতৃভাষা দিবস"
+  Period: "1948–1956 (main events in 1952)"
+  Place: "Dhaka, East Pakistan"
+  Demand: "Recognition of Bangla as a state language"
+  Outcome: "Bangla recognised as a state language in the 1956 constitution"
+  Commemoration: "21 February, International Mother Language Day"
 ---
 
-ভাষা আন্দোলন ছিল পাকিস্তান আমলে পূর্ব বাংলার জনগণের একটি গণআন্দোলন, যার মূল দাবি ছিল বাংলাকে রাষ্ট্রভাষা করা। এই আন্দোলন বাঙালির আত্মপরিচয় ও গণতান্ত্রিক অধিকার আদায়ের ইতিহাসে এক মাইলফলক।
+The Language Movement was a popular movement in East Pakistan. Its main demand was that Bangla be made a state language. It is a milestone in the history of Bengali identity and democratic rights.
 
-## পটভূমি
+## Background
 
-১৯৪৭ সালে ভারত ভাগের পর পাকিস্তান গঠিত হয়। পূর্ব বাংলার মানুষ ছিল সংখ্যাগরিষ্ঠ, কিন্তু সরকার উর্দুকে একমাত্র রাষ্ট্রভাষা করার ঘোষণা দেয়। ১৯৪৮ সালে ঢাকায় প্রতিবাদ শুরু হয়।
+After the partition of India in 1947, Pakistan was formed. Bengalis in the east were the majority of the population, but the government declared Urdu the only state language. Protests began in Dhaka in 1948.
 
-## ২১ ফেব্রুয়ারি ১৯৫২
+## 21 February 1952
 
-১৯৫২ সালের ২১ ফেব্রুয়ারি ঢাকা বিশ্ববিদ্যালয়ের ছাত্ররা সচিবালয় ও পরিষদ ভবনের দিকে মিছিল করলে পুলিশ গুলি চালায়। সালাম, বরকত, রফিক, জব্বারসহ আরও অনেকে প্রাণ হারান।
+On 21 February 1952, students of Dhaka University marched towards the Secretariat and the Legislative Assembly. Police opened fire, and several people, including Salam, Barkat, Rafiq and Jabbar, lost their lives.
 
-## ফলাফল
+## Outcome
 
-এই আন্দোলনের চাপে ১৯৫৬ সালের সংবিধানে বাংলা ও উর্দু উভয়কে রাষ্ট্রভাষার স্বীকৃতি দেওয়া হয়। ১৯৯৯ সালে ইউনেসকো ২১ ফেব্রুয়ারিকে *আন্তর্জাতিক মাতৃভাষা দিবস* হিসেবে ঘোষণা করে এবং ২০০০ সাল থেকে দিনটি পালিত হচ্ছে।
+Under pressure from the movement, the 1956 constitution recognised both Bangla and Urdu as state languages. In 1999 UNESCO declared 21 February *International Mother Language Day*, which has been observed worldwide since 2000.
 
-## এটিও দেখুন
+## See also
 
-- [বাংলা ভাষা](/sayanox-knowledge/wiki/bangla-bhasha/)
-- [ভারত](/sayanox-knowledge/wiki/bharat/)
+- [Bangla Language](/sayanox-knowledge/wiki/bangla-bhasha/)
+- [India](/sayanox-knowledge/wiki/bharat/)

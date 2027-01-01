@@ -1,34 +1,33 @@
 ---
-title: "ইউনিকোডে বাংলা"
-description: "কম্পিউটার ও মোবাইলে বাংলা লেখার জন্য ইউনিকোড কীভাবে কাজ করে"
-category: "প্রযুক্তি"
+title: "Bangla on Unicode"
+description: "How Unicode lets Bangla text display correctly on computers and phones"
+category: "Technology"
 updated: 2026-12-29
-tags: ["ইউনিকোড", "বাংলা", "ডিজিটাল", "প্রযুক্তি", "লিপি"]
-lang: bn
+tags: ["Unicode", "Bangla", "Digital", "Technology", "Script"]
 stub: false
 infobox:
-  লিপি: "বাংলা লিপি"
-  ইউনিকোড ব্লক: "U+0980 – U+09FF"
-  সমর্থিত প্ল্যাটফর্ম: "উইন্ডোজ, ম্যাকওএস, লিনাক্স, অ্যান্ড্রয়েড, iOS এবং ওয়েব ব্রাউজার"
+  Script: "Bengali script"
+  Unicode block: "U+0980 – U+09FF"
+  Supported platforms: "Windows, macOS, Linux, Android, iOS and web browsers"
 ---
 
-ইউনিকোড হলো বিশ্বের প্রায় সব লিপির অক্ষরকে একটি নির্দিষ্ট সংখ্যা (কোড পয়েন্ট) দিয়ে চিহ্নিত করার মান। এর কারণে একই লেখা বিভিন্ন কম্পিউটার ও মোবাইলে ঠিকভাবে দেখা যায়।
+Unicode is a standard that gives every character of almost all the world's scripts a unique number (a code point). Because of this, the same text displays correctly on different computers and phones.
 
-## বাংলা অক্ষরের স্থান
+## Where Bangla characters are
 
-বাংলা লিপির অক্ষরগুলো ইউনিকোডের *বেঙ্গলি* ব্লকে রাখা হয়েছে, যার পরিসর U+0980 থেকে U+09FF। এতে স্বরবর্ণ, ব্যঞ্জনবর্ণ, কার (স্বরচিহ্ন), যুক্তাক্ষর এবং বাংলা সংখ্যা অন্তর্ভুক্ত।
+Bengali script characters are placed in the *Bengali* block of Unicode, which runs from U+0980 to U+09FF. It includes vowels, consonants, vowel signs (*kar*), conjunct letters and Bengali digits.
 
-## যুক্তাক্ষর ও হসন্ত
+## Conjuncts and hasanta
 
-বাংলা লেখায় দুই বা ততোধিক ব্যঞ্জনবর্ণ মিলে যুক্তাক্ষর তৈরি হয়। এর জন্য হসন্ত (্) ও জ-ফলা, র-ফলা ইত্যাদি চিহ্ন ব্যবহৃত হয়। সঠিক ফন্ট না থাকলে এই অক্ষরগুলো ভেঙে বা ভুলভাবে দেখাতে পারে।
+In Bangla writing, two or more consonants combine to form a conjunct letter. This uses the hasanta (্) and signs such as the *jo-phola* and *ro-phola*. Without a suitable font, these characters may break apart or display incorrectly.
 
-## ব্যবহারিক পরামর্শ
+## Practical tips
 
-- ওয়েবসাইটে `<html lang="bn">` ব্যবহার করলে ব্রাউজার ও সার্চ ইঞ্জিন ভাষা চিনতে পারে।
-- *Noto Sans Bengali* ও *Noto Serif Bengali* ফন্ট ভালোভাবে বাংলা দেখাতে সক্ষম।
-- কীবোর্ডে বাংলা ইনপুট চালু করতে অপারেটিং সিস্টেমের ভাষা সেটিংস ব্যবহার করুন।
+- Use `<html lang="bn">` on Bangla websites so browsers and search engines recognise the language.
+- The *Noto Sans Bengali* and *Noto Serif Bengali* fonts display Bangla well.
+- To type Bangla on a keyboard, enable Bangla input in your operating system's language settings.
 
-## এটিও দেখুন
+## See also
 
-- [বাংলা ভাষা](/sayanox-knowledge/wiki/bangla-bhasha/)
-- [উইকি](/sayanox-knowledge/wiki/wiki/)
+- [Bangla Language](/sayanox-knowledge/wiki/bangla-bhasha/)
+- [Wiki](/sayanox-knowledge/wiki/wiki/)

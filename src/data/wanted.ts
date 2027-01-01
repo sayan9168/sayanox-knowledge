@@ -3,12 +3,12 @@
  * Add a line here, or open a "new article request" issue on GitHub.
  */
 export const wantedTopics: string[] = [
-  'বাংলা লিপির ইতিহাস',
-  'পহেলা বৈশাখ',
-  'বাংলা সিনেমার ইতিহাস',
-  'মুঘল সাম্রাজ্যে বাংলা',
-  'বাংলার নদীসমূহ',
-  'ইলিশ মাছ',
-  'বাঙালি রান্না ও খাবার',
-  'জাতীয় সংগীতের ইতিহাস'
+  'History of the Bengali script',
+  'Pohela Boishakh (Bengali New Year)',
+  'History of Bangla cinema',
+  'Bengal under the Mughal Empire',
+  'Rivers of Bengal',
+  'Hilsa fish',
+  'Bengali cooking and food',
+  'History of the national anthems'
 ];

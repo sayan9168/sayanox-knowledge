@@ -1,63 +1,60 @@
-# অবদান রাখার নির্দেশিকা (Contributing)
+# Contributing
 
-Sayanox Knowledge-এ অবদান রাখার জন্য ধন্যবাদ! এই প্রকল্পটি সম্পূর্ণ মুক্ত এবং বাংলা জ্ঞানভাণ্ডার সমৃদ্ধ করার জন্য তৈরি।
+Thank you for contributing to Sayanox Knowledge. The project is free and open, and it grows through the work of its readers.
 
-## কীভাবে অবদান রাখবেন
+## How to contribute
 
-### ১. নিবন্ধ সম্পাদনা বা নতুন নিবন্ধ
+### 1. Write or edit an article
 
-1. রিপোজিটরি ফর্ক করুন।
-2. `src/content/wiki/` ফোল্ডারে যান।
-3. নতুন ফাইল তৈরি করুন অথবা বিদ্যমান ফাইল সম্পাদনা করুন। ইংরেজি নিবন্ধ `src/content/wiki/en/` ফোল্ডারে রাখুন। GitHub-এ লগইন করে কোনো নিবন্ধ পেজের "সম্পাদনা" ট্যাবে ক্লিক করলেও সরাসরি লেখা যায়।
-4. ফ্রন্টম্যাটার অবশ্যই থাকতে হবে:
+1. Fork the repository.
+2. Go to `src/content/wiki/` and create a new file, or edit an existing one.
+3. Add the frontmatter below at the top of the file:
 
 ```yaml
 ---
-title: "নিবন্ধের শিরোনাম"
-description: "এক লাইনের সংক্ষিপ্ত বর্ণনা"
-category: "বিষয়ের নাম"   # যেমন: প্রযুক্তি, ভাষা, দেশ ও ভূগোল, প্রকল্প
-updated: 2026-12-28       # YYYY-MM-DD ফরম্যাট
-tags: ["ট্যাগ১", "ট্যাগ২"]
-lang: bn                 # bn (বাংলা) বা en (English)
-stub: false              # অসম্পূর্ণ হলে true
-infobox:                 # ঐচ্ছিক — ডান পাশের তথ্যবক্স
-  জন্ম: "..."
+title: "Article title"
+description: "One-line summary"
+category: "History"        # e.g. History, People, Literature, Languages, Nature, Places, Technology, Project
+updated: 2026-12-29        # YYYY-MM-DD
+tags: ["tag one", "tag two"]
+stub: false                # set to true only for incomplete articles
+infobox:                   # optional: right-side info box
+  Born: "..."
+  Place: "..."
 ---
 ```
 
-5. নিবন্ধের মূল অংশ বাংলায় লিখুন। মার্কডাউন ব্যবহার করতে পারেন (`**বোল্ড**`, তালিকা, লিংক ইত্যাদি)।
-6. কমিট মেসেজ স্পষ্ট রাখুন, যেমন: `নতুন নিবন্ধ: বাংলা ভাষার ইতিহাস`।
-7. পুল রিকোয়েস্ট পাঠান।
+4. Write the article in Markdown (headings with `##`, lists, links, and so on).
+5. Add a "See also" section with links to related articles where useful.
+6. Cite reliable sources where you can.
+7. Write a clear commit message, for example: `New article: History of the Bangla script`.
+8. Open a pull request.
 
-### ২. কোড / স্টাইল / বাগ ফিক্স
+Articles can also be edited on GitHub from any article's **Edit** tab.
 
-- `src/components/`, `src/layouts/`, `src/styles/` ফোল্ডারে কাজ করুন।
-- পরিবর্তনের আগে লোকালি `npm run build` চালিয়ে দেখুন যে কোনো এরর নেই।
-- নতুন ডিপেন্ডেন্সি যোগ করার আগে আলোচনা করুন।
+### 2. Code, styles and bug fixes
 
-### ৩. অনুবাদ ও ভাষা
+- Work in `src/components/`, `src/layouts/`, `src/pages/` and `src/styles/`.
+- Run `npm run build` locally before opening a pull request, and make sure it finishes without errors.
+- Discuss new dependencies in an issue before adding them.
+- Write code comments in English.
 
-- ইউআই টেক্সট বাংলায় রাখুন।
-- কোড কমেন্ট ইংরেজিতে রাখা যায়।
+### 3. Interface text
 
-### ৪. ইস্যু ও আলোচনা
+All interface text lives in `src/i18n/ui.ts`.
 
-- নতুন নিবন্ধের অনুরোধ: Issue খুলুন, টেমপ্লেট `নতুন নিবন্ধের অনুরোধ` বেছে নিন।
-- নিবন্ধ নিয়ে আলোচনা: নিবন্ধ পেজের "আলোচনা" ট্যাব।
-- পরিবর্তনের ইতিহাস: নিবন্ধ পেজের "ইতিহাস" ট্যাব (GitHub কমিট)।
-- অসম্পূর্ণ নিবন্ধের তালিকা: `/wanted/` পাতা।
+## Quality checklist
 
-## কোয়ালিটি চেকলিস্ট
+- [ ] Frontmatter is complete and correct
+- [ ] The article is clearly written, and spelling has been checked
+- [ ] Sources are cited (or the article notes that sources are needed)
+- [ ] `npm run build` completes successfully
+- [ ] Any new category appears automatically in the sidebar and on the home page
 
-- [ ] ফ্রন্টম্যাটার সঠিক ও সম্পূর্ণ
-- [ ] নিবন্ধ বাংলায় লেখা এবং বানান ঠিক
-- [ ] `npm run build` সফলভাবে চলে
-- [ ] নতুন ক্যাটাগরি যোগ করলে সাইডবার ও হোম পেজে স্বয়ংক্রিয়ভাবে দেখাবে
+## Code of conduct
 
-## আচরণবিধি
+Be respectful to everyone. This project is open to students and new contributors.
 
-সকলের সাথে শ্রদ্ধাশীল থাকুন। এই প্রকল্প শিক্ষার্থী ও নতুন অবদানকারীদের জন্য উন্মুক্ত।
+If you have questions, open an issue or comment on a pull request.
 
-প্রশ্ন থাকলে Issue খুলুন বা পুল রিকোয়েস্টে মন্তব্য করুন।
-
-ধন্যবাদ!
+Thank you!

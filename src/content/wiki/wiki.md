@@ -1,14 +1,13 @@
 ---
-title: "উইকি"
-description: "উইকি কী, কীভাবে কাজ করে এবং মুক্ত জ্ঞানভাণ্ডারের ধারণা"
-category: "প্রযুক্তি"
+title: "Wiki"
+description: "What a wiki is, how it works and the idea of a free knowledge commons"
+category: "Technology"
 updated: 2026-12-15
-tags: ["উইকি", "জ্ঞানভাণ্ডার", "সহযোগিতা", "ওপেন সোর্স"]
-lang: bn
+tags: ["Wiki", "Knowledge Commons", "Collaboration", "Open Source"]
 ---
 
-উইকি হলো এমন এক ধরনের ওয়েবসাইট যেখানে ব্যবহারকারীরা নিজেরাই বিষয়বস্তু সম্পাদনা ও যোগ করতে পারেন। সবচেয়ে পরিচিত উদাহরণ হলো উইকিপিডিয়া। উইকির মূল ধারণা হলো সহযোগিতামূলক জ্ঞান সৃষ্টি ও সংরক্ষণ।
+A wiki is a website where users can edit and add content themselves. The best-known example is Wikipedia. The core idea of a wiki is the collaborative creation and preservation of knowledge.
 
-একটি উইকি সাধারণত মার্কডাউন বা সহজ মার্কআপ ভাষা ব্যবহার করে। যেকোনো পাতা সম্পাদনা করা যায়, ইতিহাস সংরক্ষিত থাকে এবং আলোচনা পাতা থাকে। এই মডেলটি মুক্ত সফটওয়্যার আন্দোলনের সাথে ঘনিষ্ঠভাবে জড়িত।
+A wiki usually uses Markdown or a simple markup language. Any page can be edited, its history is kept, and discussion pages are available. This model is closely connected with the free software movement.
 
-Sayanox Knowledge একটি স্থির (static) উইকি। এটি কোনো ডাটাবেস বা সার্ভার-সাইড প্রক্রিয়া ব্যবহার করে না। সব নিবন্ধ মার্কডাউন ফাইল হিসেবে সংরক্ষিত এবং GitHub Pages-এ বিনামূল্যে হোস্ট করা যায়। এতে যেকোনো ব্যক্তি Git-এর মাধ্যমে অবদান রাখতে পারেন।
+Sayanox Knowledge is a static wiki. It uses no database or server-side process. All articles are stored as Markdown files and can be hosted for free on GitHub Pages. Anyone can contribute through Git.

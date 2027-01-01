@@ -1,35 +1,34 @@
 ---
-title: "রবীন্দ্রনাথ ঠাকুর"
-description: "বাংলা সাহিত্যের যুগন্ধর কবি, গল্পকার, গীতিকার ও ১৯১৩ সালের সাহিত্যে নোবেল বিজয়ী"
-category: "ব্যক্তিত্ব"
+title: "Rabindranath Tagore"
+description: "Bengali poet, writer and composer; the first non-European to win the Nobel Prize in Literature (1913)"
+category: "People"
 updated: 2026-12-29
-tags: ["রবীন্দ্রনাথ", "সাহিত্য", "নোবেল পুরস্কার", "বাংলা", "কবিতা"]
-lang: bn
+tags: ["Rabindranath Tagore", "Literature", "Nobel Prize", "Bengali", "Poetry"]
 stub: false
 infobox:
-  জন্ম: "৭ মে ১৮৬১, জোড়াসাঁকো, কলকাতা"
-  মৃত্যু: "৭ আগস্ট ১৯৪১, কলকাতা"
-  পেশা: "কবি, গল্পকার, উপন্যাসিক, গীতিকার, নাট্যকার, চিত্রশিল্পী"
-  উল্লেখযোগ্য কাজ: "গীতাঞ্জলি, গোরা, ঘরে-বাইরে, চোখের বালি, পোস্টমাস্টার"
-  পুরস্কার: "নোবেল পুরস্কার (সাহিত্য, ১৯১৩)"
-  জাতীয় সংগীত: "আমার সোনার বাংলা (বাংলাদেশ), জন গণ মন (ভারত)"
+  Born: "7 May 1861, Jorasanko, Calcutta"
+  Died: "7 August 1941, Calcutta"
+  Occupation: "Poet, novelist, short-story writer, lyricist, playwright, painter"
+  Notable works: "Gitanjali, Gora, The Home and the World, Chokher Bali, The Postmaster"
+  Award: "Nobel Prize in Literature (1913)"
+  National anthems: "Amar Shonar Bangla (Bangladesh), Jana Gana Mana (India)"
 ---
 
-রবীন্দ্রনাথ ঠাকুর (১৮৬১–১৯৪১) বাংলা সাহিত্যের সবচেয়ে প্রভাবশালী ব্যক্তিত্ব। তিনি কবিতা, গান, ছোটগল্প, উপন্যাস, নাটক, প্রবন্ধ ও চিত্রকলায় কাজ করেছেন। তাঁর রচিত হাজারের বেশি গান রবীন্দ্রসংগীত নামে পরিচিত।
+Rabindranath Tagore (1861–1941) was the most influential figure in Bengali literature. He worked in poetry, songs, short stories, novels, plays, essays and painting. His more than two thousand songs are known as *Rabindrasangeet*.
 
-## জীবন
+## Life
 
-তিনি কলকাতার জোড়াসাঁকো ঠাকুরবাড়িতে জন্মগ্রহণ করেন। শৈশব থেকেই সাহিত্যচর্চা শুরু করেন এবং অল্প বয়সেই পরিণত লেখক হিসেবে পরিচিতি পান। শান্তিনিকেতনে তিনি ১৯০১ সালে ব্রহ্মচর্যাশ্রম প্রতিষ্ঠা করেন, যা পরে বিশ্বভারতী বিশ্ববিদ্যালয়ে রূপ নেয়।
+He was born into the Tagore family home in Jorasanko, Calcutta. He began writing as a child and was a mature writer at an early age. In 1901 he founded an open-air school at Santiniketan, which later grew into Visva-Bharati University.
 
-## সাহিত্যকর্ম
+## Literary work
 
-ইংরেজিতে অনূদিত *Gitanjali (গীতাঞ্জলি)* কাব্যগ্রন্থের জন্য ১৯১৩ সালে তিনি সাহিত্যে নোবেল পুরস্কার লাভ করেন। তিনি এশিয়ার প্রথম ব্যক্তি হিসেবে এই সম্মান পান। তাঁর উপন্যাস ও গল্প বাঙালি জীবনের নানা স্তর তুলে ধরে।
+In 1913 he won the Nobel Prize in Literature for *Gitanjali* (Song Offerings), a collection of poems he translated into English. He was the first non-European to receive the award. His novels and short stories portray many layers of Bengali society.
 
-## জাতীয় সংগীত
+## National anthems
 
-তাঁর রচিত *আমার সোনার বাংলা* গানটি বাংলাদেশের জাতীয় সংগীত এবং *জন গণ মন* ভারতের জাতীয় সংগীত।
+His song *Amar Shonar Bangla* is the national anthem of Bangladesh. *Jana Gana Mana*, also by him, is the national anthem of India.
 
-## এটিও দেখুন
+## See also
 
-- [কাজী নজরুল ইসলাম](/sayanox-knowledge/wiki/kazi-nazrul-islam/)
-- [বাংলা ভাষা](/sayanox-knowledge/wiki/bangla-bhasha/)
+- [Kazi Nazrul Islam](/sayanox-knowledge/wiki/kazi-nazrul-islam/)
+- [Bangla Language](/sayanox-knowledge/wiki/bangla-bhasha/)

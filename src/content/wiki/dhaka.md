@@ -1,17 +1,16 @@
 ---
-title: "ঢাকা"
-description: "বাংলাদেশের রাজধানী ও সবচেয়ে বড় শহর"
-category: "স্থান"
+title: "Dhaka"
+description: "Capital and largest city of Bangladesh"
+category: "Places"
 updated: 2026-12-29
-tags: ["ঢাকা", "বাংলাদেশ", "রাজধানী", "শহর"]
-lang: bn
+tags: ["Dhaka", "Bangladesh", "Capital", "City"]
 stub: true
 infobox:
-  দেশ: "বাংলাদেশ"
-  ধরন: "রাজধানী ও মহানগর"
-  অবস্থান: "বুড়িগঙ্গা নদীর তীরে"
+  Country: "Bangladesh"
+  Type: "Capital and metropolis"
+  Location: "On the bank of the Buriganga River"
 ---
 
-ঢাকা বাংলাদেশের রাজধানী এবং দেশের বৃহত্তম শহর। এটি শিক্ষা, সংস্কৃতি, ব্যবসা ও প্রশাসনের প্রধান কেন্দ্র।
+Dhaka is the capital of Bangladesh and the country's largest city. It is the main centre of education, culture, business and government.
 
-> এই নিবন্ধটি অসম্পূর্ণ। ইতিহাস, জনসংখ্যা, অর্থনীতি ও দর্শনীয় স্থান যুক্ত করে সাহায্য করুন।
+> This article is incomplete. Help by adding information about its history, population, economy and places of interest.

@@ -1,10 +1,10 @@
-## কী পরিবর্তন হলো?
+## What changed?
 
-<!-- সংক্ষেপে লিখুন: নতুন নিবন্ধ / সংশোধন / কোড পরিবর্তন -->
+<!-- Briefly describe: new article / correction / code change -->
 
-## চেকলিস্ট
+## Checklist
 
-- [ ] ফ্রন্টম্যাটারে `title`, `description`, `category`, `updated`, `lang` আছে
-- [ ] নিবন্ধ বাংলায় (বা `lang: en` হলে ইংরেজিতে) লেখা, বানান যাচাই করা হয়েছে
-- [ ] তথ্যসূত্র দেওয়া হয়েছে (অথবা নিবন্ধে উৎসের প্রয়োজন উল্লেখ আছে)
-- [ ] `npm run build` স্থানীয়ভাবে সফল হয়েছে
+- [ ] Frontmatter includes `title`, `description`, `category`, `updated`
+- [ ] The article is clearly written and spelling has been checked
+- [ ] Sources are cited (or the article notes that sources are needed)
+- [ ] `npm run build` completes locally

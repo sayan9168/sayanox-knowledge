@@ -1,21 +1,20 @@
 ---
-title: "চর্যাপদ"
-description: "বাংলা ভাষা ও সাহিত্যের প্রাচীনতম নিদর্শন বলে বিবেচিত বৌদ্ধ সহজিয়া গানের সংকলন"
-category: "সাহিত্য"
+title: "Charyapada"
+description: "A collection of Buddhist Sahajiya songs, considered the oldest surviving literature in Bangla"
+category: "Literature"
 updated: 2026-12-29
-tags: ["চর্যাপদ", "প্রাচীন সাহিত্য", "বাংলা", "সাহিত্য"]
-lang: bn
+tags: ["Charyapada", "Ancient literature", "Bangla", "Literature"]
 stub: true
 infobox:
-  সময়কাল: "আনুমানিক দশম থেকে দ্বাদশ শতক"
-  আবিষ্কার: "১৯০৭ সালে হরপ্রসাদ শাস্ত্রী (নেপালের রাজদরবারের পুথিশালা থেকে)"
-  ধরন: "বৌদ্ধ সহজিয়া ধর্মমতের গান"
+  Period: "Approximately 10th to 12th century"
+  Discovered: "1907 by Haraprasad Shastri, from the Royal Library of Nepal"
+  Type: "Songs of the Buddhist Sahajiya tradition"
 ---
 
-চর্যাপদ বাংলা ভাষা ও সাহিত্যের প্রাচীনতম পাওয়া নিদর্শন। এটি মূলত বৌদ্ধ সহজিয়া সাধকদের রচিত গানের সংকলন।
+The Charyapada is considered the oldest surviving example of Bangla language and literature. It is a collection of songs written mainly by Buddhist Sahajiya practitioners.
 
-## আবিষ্কার
+## Discovery
 
-১৯০৭ সালে হরপ্রসাদ শাস্ত্রী নেপালের রাজদরবারের গ্রন্থাগার থেকে এই পুথি উদ্ধার করেন।
+In 1907, Haraprasad Shastri recovered the manuscript from the royal library of Nepal.
 
-> এই নিবন্ধটি অসম্পূর্ণ। চর্যাপদের ভাষা, পদসংখ্যা, রচয়িতা ও গবেষণার ইতিহাস যুক্ত করে সাহায্য করুন।
+> This article is incomplete. Help by adding information about the language of the songs, the number of verses, the authors, and the history of research.

@@ -1,21 +1,21 @@
-name: নিবন্ধের ভুল বা উন্নয়ন
-description: কোনো নিবন্ধে ভুল, বানান বা তথ্যের ঘাটতি জানান
-title: "[সংশোধন] "
-labels: ["সংশোধন"]
+name: Correction or improvement
+description: Report an error or a missing detail in an article
+title: "[Correction] "
+labels: ["correction"]
 body:
   - type: input
     id: article
     attributes:
-      label: নিবন্ধের শিরোনাম বা লিংক
+      label: Article title or link
     validations:
       required: true
   - type: textarea
     id: issue
     attributes:
-      label: কী ভুল বা কী যোগ করা দরকার?
+      label: What is wrong or missing?
     validations:
       required: true
   - type: textarea
     id: source
     attributes:
-      label: তথ্যসূত্র (যদি থাকে)
+      label: Source (if any)
