@@ -631,7 +631,7 @@ a.tag:hover {
   }
 }
 
-/* Language switch (বাংলা ↔ English) + cross-language banner */
+/* Language switch (Bangla <-> English) + cross-language banner */
 .lang-switch {
   display: inline-flex;
   align-items: center;

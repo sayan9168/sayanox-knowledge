@@ -1,6 +1,6 @@
 /**
  * Topics the community has asked for (no article yet).
- * Add a line here, or open a "নতুন নিবন্ধের অনুরোধ" issue on GitHub.
+ * Add a line here, or open a "new article request" issue on GitHub.
  */
 export const wantedTopics: string[] = [
   'বাংলা লিপির ইতিহাস',

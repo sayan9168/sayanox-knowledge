@@ -28,7 +28,7 @@ export function counterpartSlug(slug: string): string {
 /**
  * Category name in the other language.
  * Bengali categories and English categories are paired 1:1 so that
- * /category/ভাষা/ and /en/category/Languages/ show the same articles.
+ * Example: /category/<Bengali name>/ and /en/category/<English name>/ list the paired categories.
  */
 const CATEGORY_PAIRS: Record<string, string> = {
   'ভাষা': 'Languages',
