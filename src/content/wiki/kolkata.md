@@ -1,18 +1,17 @@
 ---
-title: "কলকাতা"
-description: "পশ্চিমবঙ্গের রাজধানী ও একসময় ব্রিটিশ ভারতের রাজধানী"
-category: "স্থান"
+title: "Kolkata"
+description: "Capital of the Indian state of West Bengal and former capital of British India"
+category: "Places"
 updated: 2026-12-29
-tags: ["কলকাতা", "পশ্চিমবঙ্গ", "ভারত", "শহর"]
-lang: bn
+tags: ["Kolkata", "West Bengal", "India", "City"]
 stub: true
 infobox:
-  দেশ: "ভারত"
-  রাজ্য: "পশ্চিমবঙ্গ"
-  ধরন: "রাজধানী ও মহানগর"
-  অবস্থান: "হুগলি নদীর তীরে"
+  Country: "India"
+  State: "West Bengal"
+  Type: "State capital and metropolis"
+  Location: "On the Hooghly River"
 ---
 
-কলকাতা ভারতের পশ্চিমবঙ্গ রাজ্যের রাজধানী। ১৯১১ সাল পর্যন্ত এটি ব্রিটিশ ভারতের রাজধানী ছিল এবং বাংলার সাহিত্য, শিল্প ও শিক্ষার অন্যতম প্রধান কেন্দ্র।
+Kolkata is the capital of the Indian state of West Bengal. It was the capital of British India until 1911, and it remains one of the main centres of Bengali literature, art and education.
 
-> এই নিবন্ধটি অসম্পূর্ণ। ইতিহাস, সংস্কৃতি ও অর্থনীতি যুক্ত করে সাহায্য করুন।
+> This article is incomplete. Help by adding information about its history, culture and economy.

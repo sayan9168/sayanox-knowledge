@@ -1,34 +1,30 @@
 ---
 /**
- * Bengali tag listing pages — one static page per Bengali tag.
- * English tag pages live under /en/tag/.
+ * One static page per tag.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ListView from '../../components/ListView.astro';
 import { getCollection } from 'astro:content';
 import { ui } from '../../i18n/ui';
-import { articlesIn, sortByTitle, langHome } from '../../lib/wiki';
+import { BASE, sortByTitle } from '../../lib/wiki';
 
 export async function getStaticPaths() {
-  const articles = articlesIn(await getCollection('wiki'), 'bn');
+  const articles = await getCollection('wiki');
   const tags = [...new Set(articles.flatMap((a) => a.data.tags))];
   return tags.map((tag) => ({ params: { tag }, props: { tag } }));
 }
 
 const { tag } = Astro.props;
-const t = ui.bn;
 const articles = sortByTitle(
-  articlesIn(await getCollection('wiki'), 'bn').filter((a) => a.data.tags.includes(tag)),
-  'bn'
+  (await getCollection('wiki')).filter((a) => a.data.tags.includes(tag))
 );
 ---
 
-<BaseLayout title={t.tagTitle(tag)} description={t.tagDesc(tag)} lang="bn">
+<BaseLayout title={ui.tagTitle(tag)} description={ui.tagDesc(tag)}>
   <ListView
-    lang="bn"
-    heading={t.tagTitle(tag)}
+    heading={ui.tagTitle(tag)}
     articles={articles}
-    backHref={`${langHome('bn')}tags/`}
-    backLabel={t.backToTags}
+    backHref={`${BASE}tags/`}
+    backLabel={ui.backToTags}
   />
 </BaseLayout>

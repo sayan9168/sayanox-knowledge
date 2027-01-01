@@ -1,35 +1,30 @@
 ---
 /**
- * Bengali category pages — one static page per Bengali category.
+ * One static page per category.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ListView from '../../components/ListView.astro';
 import { getCollection } from 'astro:content';
 import { ui } from '../../i18n/ui';
-import { articlesIn, sortByTitle, langHome, altCategoryHref } from '../../lib/wiki';
+import { BASE, sortByTitle } from '../../lib/wiki';
 
 export async function getStaticPaths() {
-  const articles = articlesIn(await getCollection('wiki'), 'bn');
+  const articles = await getCollection('wiki');
   const categories = [...new Set(articles.map((a) => a.data.category))];
   return categories.map((category) => ({ params: { category }, props: { category } }));
 }
 
 const { category } = Astro.props;
-const all = await getCollection('wiki');
-const t = ui.bn;
 const articles = sortByTitle(
-  articlesIn(all, 'bn').filter((a) => a.data.category === category),
-  'bn'
+  (await getCollection('wiki')).filter((a) => a.data.category === category)
 );
-const altHref = altCategoryHref(category, 'bn', all);
 ---
 
-<BaseLayout title={t.categoryTitle(category)} description={t.categoryDesc(category)} lang="bn" altHref={altHref}>
+<BaseLayout title={ui.categoryTitle(category)} description={ui.categoryDesc(category)}>
   <ListView
-    lang="bn"
     heading={category}
     articles={articles}
-    backHref={langHome('bn')}
-    backLabel={t.backToHome}
+    backHref={BASE}
+    backLabel={ui.backToHome}
   />
 </BaseLayout>

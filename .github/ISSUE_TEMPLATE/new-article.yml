@@ -1,40 +1,40 @@
-name: নতুন নিবন্ধের অনুরোধ
-description: যে বিষয়ে নিবন্ধ দরকার, তা প্রস্তাব করুন
-title: "[নিবন্ধ] "
-labels: ["নতুন-নিবন্ধ"]
+name: New article request
+description: Suggest a topic that should have an article
+title: "[Article] "
+labels: ["new-article"]
 body:
   - type: input
     id: topic
     attributes:
-      label: বিষয়ের নাম
-      placeholder: যেমন: পহেলা বৈশাখ
+      label: Topic
+      placeholder: e.g. Pohela Boishakh
     validations:
       required: true
   - type: dropdown
     id: category
     attributes:
-      label: বিষয়শ্রেণি
+      label: Category
       options:
-        - ইতিহাস
-        - ব্যক্তিত্ব
-        - সাহিত্য
-        - ভাষা
-        - প্রকৃতি
-        - বিজ্ঞান
-        - প্রযুক্তি
-        - স্থান
-        - সংস্কৃতি
-        - অন্যান্য
+        - History
+        - People
+        - Literature
+        - Languages
+        - Nature
+        - Places
+        - Technology
+        - Science
+        - Culture
+        - Other
     validations:
       required: true
   - type: textarea
     id: sources
     attributes:
-      label: উৎস বা তথ্যসূত্র (যদি থাকে)
-      description: বিশ্বাসযোগ্য বই, ওয়েবসাইট বা প্রবন্ধের লিংক দিন।
+      label: Sources (if any)
+      description: Links to reliable books, articles or websites.
   - type: checkboxes
     id: willing
     attributes:
-      label: আপনি কি নিজে লিখতে চান?
+      label: Are you willing to write it yourself?
       options:
-        - label: হ্যাঁ, আমি নিজে নিবন্ধটি লিখতে চাই
+        - label: Yes, I would like to write this article

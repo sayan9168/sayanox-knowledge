@@ -1,14 +1,13 @@
 ---
-title: "ভারত"
-description: "ভারতের সংক্ষিপ্ত ইতিহাস, ভূগোল ও সংস্কৃতি সম্পর্কে একটি ভূমিকা"
-category: "দেশ ও ভূগোল"
+title: "India"
+description: "A short introduction to India's history, geography and culture"
+category: "Countries & Geography"
 updated: 2026-12-20
-tags: ["ভারত", "এশিয়া", "দক্ষিণ এশিয়া", "ইতিহাস"]
-lang: bn
+tags: ["India", "Asia", "South Asia", "History"]
 ---
 
-ভারত দক্ষিণ এশিয়ার একটি স্বাধীন প্রজাতন্ত্র। এটি বিশ্বের সবচেয়ে জনবহুল দেশ এবং সপ্তম বৃহত্তম ভূখণ্ডের অধিকারী। ভারতের সীমান্তে পাকিস্তান, চীন, নেপাল, ভুটান, বাংলাদেশ ও মিয়ানমার অবস্থিত। দক্ষিণে ভারত মহাসাগর, পশ্চিমে আরব সাগর এবং পূর্বে বঙ্গোপসাগর অবস্থিত।
+India is an independent republic in South Asia. It is the most populous country in the world and has the seventh-largest territory. India shares borders with Pakistan, China, Nepal, Bhutan, Bangladesh and Myanmar. The Indian Ocean lies to its south, the Arabian Sea to the west and the Bay of Bengal to the east.
 
-ভারতের ইতিহাস অত্যন্ত প্রাচীন। সিন্ধু সভ্যতা থেকে শুরু করে বৈদিক যুগ, মৌর্য সাম্রাজ্য, গুপ্ত যুগ, মধ্যযুগীয় সুলতানি ও মুঘল শাসন এবং অবশেষে ব্রিটিশ ঔপনিবেশিক শাসনের পর ১৯৪৭ সালে স্বাধীনতা লাভ করে। স্বাধীনতার পর ভারত একটি গণতান্ত্রিক প্রজাতন্ত্র হিসেবে গড়ে ওঠে।
+India has a very long history, from the Indus Valley Civilisation through the Vedic age, the Maurya Empire, the Gupta period, medieval Sultanate and Mughal rule, and finally British colonial rule. It gained independence in 1947 and then developed as a democratic republic.
 
-ভারত বহু ভাষা, ধর্ম ও সংস্কৃতির দেশ। হিন্দি ও ইংরেজি সহ ২২টি তফসিলভুক্ত ভাষা রয়েছে। বাংলা ভাষাও এদের মধ্যে অন্যতম। দেশটি বিজ্ঞান, প্রযুক্তি, চলচ্চিত্র, সংগীত ও ক্রীড়ায় বিশ্বে উল্লেখযোগ্য অবদান রেখে চলেছে।
+India is a land of many languages, religions and cultures. The country recognises 22 scheduled languages, including Hindi, and English is widely used as well. Bangla is among the scheduled languages. India has made notable contributions to science, technology, cinema, music and sport.

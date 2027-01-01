@@ -1,33 +1,32 @@
 ---
-title: "সুন্দরবন"
-description: "পৃথিবীর বৃহত্তম ম্যানগ্রোভ বন, যা বাংলাদেশ ও ভারতে বিস্তৃত এবং ইউনেসকো বিশ্ব ঐতিহ্যের অংশ"
-category: "প্রকৃতি"
+title: "Sundarbans"
+description: "The world's largest mangrove forest, spread across Bangladesh and India and listed as a UNESCO World Heritage Site"
+category: "Nature"
 updated: 2026-12-29
-tags: ["সুন্দরবন", "ম্যানগ্রোভ", "বন্যপ্রাণী", "বাংলাদেশ", "প্রকৃতি"]
-lang: bn
+tags: ["Sundarbans", "Mangrove", "Wildlife", "Bangladesh", "Nature"]
 stub: false
 infobox:
-  অবস্থান: "বাংলাদেশ ও ভারতের পশ্চিমবঙ্গ"
-  ধরন: "ম্যানগ্রোভ বন"
-  বিশ্ব ঐতিহ্য: "১৯৮৭ সাল থেকে (ইউনেসকো)"
-  বিখ্যাত প্রাণী: "রয়েল বেঙ্গল টাইগার, চিত্রা হরিণ"
+  Location: "Bangladesh and the Indian state of West Bengal"
+  Type: "Mangrove forest"
+  World Heritage: "Since 1987 (UNESCO)"
+  Notable wildlife: "Royal Bengal tiger, spotted deer"
 ---
 
-সুন্দরবন পৃথিবীর বৃহত্তম একক ম্যানগ্রোভ বন। এটি গঙ্গা, ব্রহ্মপুত্র ও মেঘনার ব-দ্বীপ অঞ্চলে অবস্থিত। বনের বৃহত্তর অংশ বাংলাদেশে এবং বাকি অংশ ভারতের পশ্চিমবঙ্গে।
+The Sundarbans is the world's largest single mangrove forest. It lies in the delta formed by the Ganges, Brahmaputra and Meghna rivers. The larger part is in Bangladesh and the rest is in the Indian state of West Bengal.
 
-## প্রকৃতি ও বাস্তুতন্ত্র
+## Ecology
 
-এখানকার গাছপালা লবণাক্ত পানিতে বাঁচতে পারে। *সুন্দরী* গাছ এই বনের নামের সঙ্গে জড়িত। জোয়ার-ভাটা ও নদীর মোহনার কারণে এখানকার ভূমি সবসময় পরিবর্তনশীল।
+The trees here can survive in salt water. The name of the forest is linked to the *sundari* tree. Tides and river mouths keep the land constantly changing.
 
-## বন্যপ্রাণী
+## Wildlife
 
-এখানে বিখ্যাত *রয়েল বেঙ্গল টাইগার* বাস করে। পাশাপাশি চিত্রা হরিণ, কুমির, বিভিন্ন প্রজাতির পাখি ও সাপ দেখা যায়।
+The forest is home to the Royal Bengal tiger. Spotted deer, crocodiles, many bird species and snakes are also found here.
 
-## সংরক্ষণ
+## Conservation
 
-১৯৮৭ সালে সুন্দরবনকে ইউনেসকো বিশ্ব ঐতিহ্যের তালিকায় যুক্ত করা হয়। ঘূর্ণিঝড় ও জলোচ্ছ্বাস থেকে উপকূল রক্ষায় এই বনের ভূমিকা গুরুত্বপূর্ণ।
+UNESCO added the Sundarbans to its World Heritage List in 1987. The forest also plays an important role in protecting the coast from cyclones and storm surges.
 
-## এটিও দেখুন
+## See also
 
-- [ভারত](/sayanox-knowledge/wiki/bharat/)
-- [বাংলা ভাষা](/sayanox-knowledge/wiki/bangla-bhasha/)
+- [India](/sayanox-knowledge/wiki/bharat/)
+- [Bangla Language](/sayanox-knowledge/wiki/bangla-bhasha/)

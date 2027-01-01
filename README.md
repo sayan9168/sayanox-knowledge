@@ -1,95 +1,48 @@
 # Sayanox Knowledge
 
-**বাংলা-প্রথম মুক্ত স্থির জ্ঞানকোষ** — কোনো ডাটাবেস নেই, কোনো সার্ভার নেই, সম্পূর্ণ বিনামূল্যে GitHub Pages-এ চলে।
+A free, open encyclopedia focused on Bangla and Bengal. It is a fully static site built with [Astro](https://astro.build) and [Pagefind](https://pagefind.app). There is no database and no server: every article is a Markdown file, and the site is hosted for free on GitHub Pages.
 
-## এই প্রকল্প কী?
+## Features
 
-Sayanox Knowledge হলো একটি ওপেন-সোর্স স্থির উইকি। সব নিবন্ধ সাধারণ মার্কডাউন (`.md`) ফাইল। বিল্ড করার পর শুধু HTML + CSS + JavaScript তৈরি হয়। Pagefind দিয়ে ক্লায়েন্ট-সাইড পূর্ণ-পাঠ্য অনুসন্ধান কাজ করে — সার্ভারের কোনো প্রয়োজন নেই।
+- Full-text search (Pagefind) with a Ctrl+K shortcut, keyboard navigation and `?q=` deep links
+- Wikipedia-style articles: tabs for Article / Discussion / Edit / History, infobox, stub notices
+- Categories, tags, an all-articles page, recent changes and a list of wanted articles
+- Reading progress bar, table of contents with scroll-spy, reading time, previous/next and related articles
+- Share, copy link, bookmark (stored in your browser), print styles and font-size controls
+- Random article, "Article of the Day", light/dark theme
+- RSS feed, sitemap, SEO meta tags (Open Graph, Twitter), JSON-LD structured data, PWA manifest
 
-### প্রধান বৈশিষ্ট্য
+## Project layout
 
-- সম্পূর্ণ স্থির সাইট (Astro) — ডাটাবেস বা সার্ভার নেই
-- বাংলা ইউআই ও নিবন্ধ
-- বিষয় অনুযায়ী স্বয়ংক্রিয় নেভিগেশন (সাইডবার, ক্যাটাগরি পেজ)
-- Pagefind দিয়ে ক্লায়েন্ট-সাইড পূর্ণ-পাঠ্য অনুসন্ধান — Ctrl+K শর্টকাট, কীবোর্ড নেভিগেশন (↑/↓/Enter/Esc), `?q=` ডিপ লিংক
-- লাইট / ডার্ক মোড (সিস্টেম পছন্দ অনুযায়ী স্বয়ংক্রিয়)
-- পড়ার অগ্রগতি বার, উপরে যাওয়ার বোতাম, সূচিপত্রে স্ক্রল-স্পাই
-- পড়ার সময় ও শব্দ সংখ্যা, আগের/পরের নিবন্ধ, সম্পর্কিত নিবন্ধ
-- শেয়ার, লিংক কপি, বুকমার্ক (লোকাল স্টোরেজ), ছাপার স্টাইল, হরফের আকার নিয়ন্ত্রণ (A−/A+)
-- র‍্যান্ডম নিবন্ধ বোতাম, "আজকের নিবন্ধ", হোমপেজে পরিসংখ্যান, সব নিবন্ধ ও ট্যাগ পেজ
-- RSS ফিড, সাইটম্যাপ, SEO মেটা ট্যাগ (Open Graph / Twitter), canonical URL, JSON-LD স্ট্রাকচার্ড ডেটা, PWA ম্যানিফেস্ট
-- GitHub Pages-এ এক ক্লিকে ডিপ্লয়
-- CC BY-SA ৪.০ লাইসেন্স
+```
+src/content/wiki/        Articles (Markdown with frontmatter)
+src/components/          Reusable components (search, sidebar, lists)
+src/layouts/             Base and article page layouts
+src/pages/               Routes (home, categories, tags, contribute, ...)
+src/i18n/ui.ts           All interface text
+src/styles/global.css    Styles
+public/                  Static files (favicon, manifest, robots.txt)
+```
 
-## লোকালি চালানো
+## Local development
 
-প্রয়োজন: Node.js ১৮ বা তার উপরে।
+Requires Node.js 20 or later.
 
 ```bash
-# রিপোজিটরি ক্লোন করুন
-git clone https://github.com/sayan9168/sayanox-knowledge.git
-cd sayanox-knowledge
-
-# ডিপেন্ডেন্সি ইনস্টল
 npm install
-
-# ডেভেলপমেন্ট সার্ভার চালু করুন (http://localhost:4321)
-npm run dev
-
-# প্রোডাকশন বিল্ড
-npm run build
-
-# বিল্ড দেখতে
-npm run preview
+npm run dev       # development server
+npm run build     # production build + Pagefind search index
+npm run preview   # preview the production build
 ```
 
-> **নোট:** অনুসন্ধান (Pagefind) শুধু পূর্ণ বিল্ডের পরে কাজ করে। ডেভ মোডে অনুসন্ধান বক্স খালি থাকতে পারে।
+## Deployment
 
-## নতুন নিবন্ধ যোগ করা
+Pushes to `main` are built and deployed to GitHub Pages by `.github/workflows/deploy.yml`. In the repository settings, Pages must use **GitHub Actions** as its source.
 
-1. `src/content/wiki/` ফোল্ডারে একটি নতুন ফাইল তৈরি করুন, যেমন `amar-notun-nibondho.md`।
-2. ফাইলের শুরুতে এই ফ্রন্টম্যাটার দিন:
+## Contributing
 
-```yaml
----
-title: "আমার নতুন নিবন্ধ"
-description: "সংক্ষিপ্ত বর্ণনা"
-category: "প্রযুক্তি"
-updated: 2026-12-28
-tags: ["উদাহরণ", "বাংলা"]
----
-```
+Anyone can write or correct articles. See [CONTRIBUTING.md](CONTRIBUTING.md) or the [Contribute page](https://sayan9168.github.io/sayanox-knowledge/contribute/).
 
-3. তারপর বাংলায় নিবন্ধের মূল লেখা লিখুন (মার্কডাউন সমর্থিত)।
-4. কমিট করে পুশ করুন অথবা পুল রিকোয়েস্ট পাঠান।
+## License
 
-বিস্তারিত নির্দেশনার জন্য [CONTRIBUTING.md](CONTRIBUTING.md) দেখুন।
-
-## GitHub Pages চালু করা
-
-1. রিপোজিটরির **Settings → Pages** এ যান।
-2. **Source** হিসেবে **GitHub Actions** বেছে নিন।
-3. `main` ব্রাঞ্চে পুশ করলে `.github/workflows/deploy.yml` স্বয়ংক্রিয়ভাবে সাইট বিল্ড ও ডিপ্লয় করবে।
-4. কয়েক মিনিট পর সাইট লাইভ হবে:
-   `https://<আপনার-ইউজারনেম>.github.io/sayanox-knowledge/`
-
-> যদি রিপোর নাম ভিন্ন হয়, তাহলে `astro.config.mjs`-এ `base` মানটি পরিবর্তন করুন।
-
-## টেক স্ট্যাক
-
-| টুল            | ব্যবহার                          |
-|----------------|----------------------------------|
-| Astro          | স্থির সাইট জেনারেটর              |
-| Content Collections | মার্কডাউন নিবন্ধ ব্যবস্থাপনা |
-| Pagefind       | ক্লায়েন্ট-সাইড অনুসন্ধান        |
-| Plain CSS      | হালকা ও দ্রুত স্টাইলিং           |
-| TypeScript     | টাইপ সেফটি যেখানে দরকার          |
-
-## লাইসেন্স
-
-বিষয়বস্তু: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)  
-কোড: MIT (আপনি চাইলে পরিবর্তন করতে পারেন)
-
----
-
-**Sayanox Knowledge** — জ্ঞান সবার জন্য।
+All content is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

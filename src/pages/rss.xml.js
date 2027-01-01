@@ -1,5 +1,5 @@
 import { buildRss } from '../lib/rss.js';
 
 export async function GET(context) {
-  return buildRss(context, 'bn');
+  return buildRss(context);
 }

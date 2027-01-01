@@ -1,14 +1,13 @@
 ---
-title: "Sayanox Knowledge সম্পর্কে"
-description: "Sayanox Knowledge প্রকল্পের উদ্দেশ্য, বৈশিষ্ট্য ও ব্যবহারবিধি"
-category: "প্রকল্প"
+title: "About Sayanox Knowledge"
+description: "Purpose, features and usage of the Sayanox Knowledge project"
+category: "Project"
 updated: 2026-12-28
-tags: ["Sayanox", "উইকি", "বাংলা", "ওপেন সোর্স"]
-lang: bn
+tags: ["Sayanox", "Wiki", "Bangla", "Open Source"]
 ---
 
-Sayanox Knowledge হলো একটি মুক্ত, বাংলা-প্রথম স্থির জ্ঞানকোষ। এর লক্ষ্য হলো বাংলা ভাষায় নির্ভরযোগ্য তথ্য সহজে পাওয়া যায় এবং যেকোনো ব্যক্তি সহজেই নতুন নিবন্ধ যোগ করতে পারেন — কোনো ডাটাবেস বা সার্ভারের প্রয়োজন ছাড়াই।
+Sayanox Knowledge is a free, Bengali-first static encyclopedia. Its goal is to make reliable information easy to find in Bangla, and to let anyone add new articles easily — without any database or server.
 
-এই প্রকল্পটি Astro দিয়ে তৈরি। সব নিবন্ধ মার্কডাউন ফাইল হিসেবে `src/content/wiki/` ফোল্ডারে থাকে। পেজফাইন্ড (Pagefind) দিয়ে ক্লায়েন্ট-সাইড পূর্ণ-পাঠ্য অনুসন্ধান করা যায়। সাইটটি সম্পূর্ণ স্থির HTML হিসেবে তৈরি হয় এবং GitHub Pages-এ বিনামূল্যে হোস্ট করা যায়।
+This project is built with Astro. All articles are stored as Markdown files in the `src/content/wiki/` folder, and English articles go in `src/content/wiki/en/`. Full-text search works on the client side with Pagefind. The site is generated as fully static HTML and can be hosted for free on GitHub Pages.
 
-আপনি যদি নতুন নিবন্ধ যোগ করতে চান, তাহলে শুধু একটি নতুন `.md` ফাইল তৈরি করুন, সঠিক ফ্রন্টম্যাটার দিন এবং পুল রিকোয়েস্ট পাঠান। বিস্তারিত জানতে CONTRIBUTING.md দেখুন। এই প্রকল্প CC BY-SA লাইসেন্সের অধীনে মুক্ত।
+If you want to add a new article, simply create a new `.md` file, add the correct front matter, and send a pull request. See CONTRIBUTING.md for details. This project is free under the CC BY-SA license.

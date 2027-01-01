@@ -1,8 +1,8 @@
 {
   "name": "Sayanox Knowledge",
   "short_name": "Sayanox",
-  "description": "বাংলা-প্রথম মুক্ত স্থির জ্ঞানকোষ — কোনো ডাটাবেস বা সার্ভার ছাড়াই",
-  "lang": "bn",
+  "description": "A free, Bangla-focused static encyclopedia — no database, no server",
+  "lang": "en",
   "start_url": "/sayanox-knowledge/",
   "scope": "/sayanox-knowledge/",
   "display": "standalone",

@@ -1,14 +1,13 @@
 ---
-title: "বাংলা ভাষা"
-description: "বাংলা ভাষার উৎপত্তি, বিস্তার, সাহিত্য ও আধুনিক ব্যবহার"
-category: "ভাষা"
+title: "Bangla Language"
+description: "Origins, spread, literature and modern use of the Bangla language"
+category: "Languages"
 updated: 2026-12-18
-tags: ["বাংলা", "ভাষা", "সাহিত্য", "ভারত", "বাংলাদেশ"]
-lang: bn
+tags: ["Bangla", "Language", "Literature", "India", "Bangladesh"]
 ---
 
-বাংলা একটি ইন্দো-আর্য ভাষা যা মূলত বাংলাদেশ ও ভারতের পশ্চিমবঙ্গ, ত্রিপুরা এবং আসামের কিছু অংশে কথিত হয়। বিশ্বে প্রায় ২৩ কোটিরও বেশি মানুষের মাতৃভাষা বাংলা, যা এটিকে বিশ্বের অন্যতম প্রধান ভাষায় পরিণত করেছে।
+Bangla is an Indo-Aryan language mainly spoken in Bangladesh and in parts of the Indian states of West Bengal, Tripura and Assam. More than 230 million people around the world speak Bangla as their mother tongue, which makes it one of the major languages of the world.
 
-বাংলা ভাষার উৎপত্তি প্রাচীন মগধী প্রাকৃত থেকে। মধ্যযুগে চর্যাপদ, বৈষ্ণব পদাবলী এবং পরবর্তীকালে রবীন্দ্রনাথ ঠাকুর, কাজী নজরুল ইসলাম, বঙ্কিমচন্দ্র চট্টোপাধ্যায় প্রমুখের হাতে বাংলা সাহিত্য বিশ্বমানে পৌঁছেছে। ১৯৫২ সালের ভাষা আন্দোলন বাংলাদেশের ইতিহাসে একটি মাইলফলক।
+Bangla traces its origins to the ancient Magadhan Prakrit. In the medieval period, the Charyapada, the Vaishnava padavali and, later, the works of Rabindranath Tagore, Kazi Nazrul Islam, Bankim Chandra Chattopadhyay and others brought Bangla literature to a world-class standard. The Language Movement of 1952 is a milestone in the history of Bangladesh.
 
-আজকের দিনে বাংলা ডিজিটাল মাধ্যমেও সমৃদ্ধ হচ্ছে। ইউনিকোড সমর্থন, ওয়েবসাইট, সফটওয়্যার ও কৃত্রিম বুদ্ধিমত্তার মাধ্যমে বাংলা ভাষার ব্যবহার ক্রমেই বাড়ছে। Sayanox Knowledge-এর মতো প্রকল্পগুলো বাংলা জ্ঞানভাণ্ডারকে আরও সহজলভ্য করে তুলছে।
+Today Bangla is also growing in the digital world. Unicode support, websites, software and the use of Bangla in artificial intelligence are steadily expanding. Projects such as Sayanox Knowledge help make Bangla knowledge more accessible.

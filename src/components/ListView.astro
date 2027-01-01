@@ -2,18 +2,17 @@
 /**
  * Generic article list used by category and tag pages.
  */
-import { ui, type Lang } from '../i18n/ui';
+import { ui } from '../i18n/ui';
 import { articleHref, type Article } from '../lib/wiki';
 
 interface Props {
-  lang: Lang;
   heading: string;
   articles: Article[];
   backHref: string;
   backLabel: string;
 }
-const { lang, heading, articles, backHref, backLabel } = Astro.props;
-const t = ui[lang];
+const { heading, articles, backHref, backLabel } = Astro.props;
+const t = ui;
 ---
 
 <h1>{heading}</h1>

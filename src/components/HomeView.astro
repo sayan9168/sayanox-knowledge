@@ -1,44 +1,37 @@
 ---
 /**
- * Home page content for one language (used by / and /en/).
+ * Home page content: hero, stats, article of the day, categories, recent articles.
  */
 import { getCollection } from 'astro:content';
-import { ui, categoryIcon, type Lang } from '../i18n/ui';
-import { BASE, articlesIn, groupByCategory, articleHref, langHome } from '../lib/wiki';
+import { ui, categoryIcon } from '../i18n/ui';
+import { BASE, groupByCategory, articleHref } from '../lib/wiki';
 
-interface Props {
-  lang: Lang;
-}
-const { lang } = Astro.props;
-const t = ui[lang];
-const all = await getCollection('wiki');
-const articles = articlesIn(all, lang);
+const t = ui;
+const articles = await getCollection('wiki');
 const byCat = groupByCategory(articles);
-const categories = Object.keys(byCat).sort((a, b) => a.localeCompare(b, t.sortLocale));
+const categories = Object.keys(byCat).sort((a, b) => a.localeCompare(b, 'en'));
 const recent = [...articles]
   .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
   .slice(0, 6);
 const tagCount = new Set(articles.flatMap((a) => a.data.tags)).size;
 
-// Article of the day — deterministic per calendar day
+// Article of the day: deterministic per calendar day
 const sorted = [...articles].sort((a, b) => a.slug.localeCompare(b.slug));
 const now = new Date();
 const dayOfYear = Math.floor((now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86400000);
 const featured = sorted.length > 0 ? sorted[dayOfYear % sorted.length] : null;
 
-const bookmarkMap = Object.fromEntries(all.map((a) => [a.slug, a.data.title]));
-const home = langHome(lang);
+const bookmarkMap = Object.fromEntries(articles.map((a) => [a.slug, a.data.title]));
+const home = BASE;
 ---
 
 <h1>{t.heroTitle}</h1>
 <p>{t.heroText}</p>
 
-{lang === 'bn' && (
-  <p class="home-cta">
-    <a class="contrib-card" href={`${home}contribute/`}><strong>✍️ আপনিও লিখুন</strong><span>অবদান রাখার সহজ পথ</span></a>
-    <a class="contrib-card" href={`${home}wanted/`}><strong>📝 অসম্পূর্ণ নিবন্ধ</strong><span>সাহায্য দরকার এমন নিবন্ধ</span></a>
-  </p>
-)}
+<div class="home-cta">
+  <a class="contrib-card" href={`${home}contribute/`}><strong>✍️ Write for us</strong><span>The easiest ways to contribute</span></a>
+  <a class="contrib-card" href={`${home}wanted/`}><strong>📝 Incomplete articles</strong><span>Articles that need your help</span></a>
+</div>
 
 <div class="stats-row">
   <div class="stat"><strong>{articles.length}</strong><span>{t.statsArticles}</span></div>

@@ -1,15 +1,15 @@
 ---
 /**
- * Base layout used by every page (bilingual: Bengali default, English under /en/).
- * Header (logo + sidebar toggle + search + random + language switch + theme),
+ * Base layout used by every page.
+ * Header (logo, sidebar toggle, search, random article, theme toggle),
  * optional sidebar, main content, footer. Includes SEO meta, JSON-LD,
- * reading progress bar, back-to-top button, and font-size restore.
+ * a reading progress bar, a back-to-top button, and font-size restore.
  */
 import '../styles/global.css';
 import SearchBox from '../components/SearchBox.astro';
 import Sidebar from '../components/Sidebar.astro';
 import { getCollection } from 'astro:content';
-import { ui, langPrefix, type Lang } from '../i18n/ui';
+import { ui } from '../i18n/ui';
 
 interface Props {
   title?: string;
@@ -17,9 +17,6 @@ interface Props {
   showSidebar?: boolean;
   ogType?: string;
   jsonLd?: Record<string, unknown>;
-  lang?: Lang;
-  /** URL of this same page in the other language (defaults to that language's home). */
-  altHref?: string;
 }
 
 const {
@@ -27,33 +24,27 @@ const {
   description,
   showSidebar = true,
   ogType = 'website',
-  jsonLd,
-  lang = 'bn',
-  altHref
+  jsonLd
 } = Astro.props;
 
-const t = ui[lang];
+const t = ui;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const home = base + langPrefix(lang);
-const otherLang: Lang = lang === 'bn' ? 'en' : 'bn';
-const switchHref = altHref ?? base + langPrefix(otherLang);
-
 const pageTitle = title ?? t.siteName;
 const fullTitle = pageTitle === t.siteName ? t.siteName : `${pageTitle} — ${t.siteName}`;
 const pageDescription = description ?? t.taglineFull;
 const site = Astro.site;
 const canonical = site ? new URL(Astro.url.pathname, site).href : Astro.url.href;
 const ogImage = site ? new URL(`${base}favicon.svg`, site).href : `${base}favicon.svg`;
-const homeUrl = site ? new URL(home, site).href : home;
-const rssHref = `${home}rss.xml`;
-const aboutHref = lang === 'en' ? `${base}wiki/en/sayanox-knowledge/` : `${base}wiki/sayanox-knowledge/`;
+const homeUrl = site ? new URL(base, site).href : base;
+const rssHref = `${base}rss.xml`;
+const aboutHref = `${base}wiki/sayanox-knowledge/`;
 
 const websiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: t.siteName,
   url: homeUrl,
-  inLanguage: lang,
+  inLanguage: 'en',
   potentialAction: {
     '@type': 'SearchAction',
     target: `${homeUrl}?q={search_term_string}`,
@@ -61,15 +52,13 @@ const websiteLd = {
   }
 };
 
-// URLs for the "random article" button — only articles in the current language
+// URLs for the "random article" button
 const allArticles = await getCollection('wiki');
-const randomUrls = allArticles
-  .filter((a) => a.data.lang === lang)
-  .map((a) => `${base}wiki/${a.slug}/`);
+const randomUrls = allArticles.map((a) => `${base}wiki/${a.slug}/`);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -122,7 +111,7 @@ const randomUrls = allArticles
   <body>
     <div id="reading-progress" aria-hidden="true"></div>
     <header class="site-header">
-      <a href={home} class="logo">{t.siteName}</a>
+      <a href={base} class="logo">{t.siteName}</a>
 
       <div class="header-actions">
         <button
@@ -133,7 +122,7 @@ const randomUrls = allArticles
         >
           ☰
         </button>
-        <SearchBox lang={lang} />
+        <SearchBox />
         <button
           class="random-btn"
           id="random-article"
@@ -142,15 +131,6 @@ const randomUrls = allArticles
         >
           🎲
         </button>
-        <a
-          class="lang-switch"
-          href={switchHref}
-          hreflang={otherLang}
-          lang={otherLang}
-          title={otherLang === 'en' ? 'Read in English' : 'বাংলায় পড়ুন'}
-        >
-          {t.otherLangName}
-        </a>
         <button
           class="theme-toggle"
           id="theme-toggle"
@@ -163,7 +143,7 @@ const randomUrls = allArticles
     </header>
 
     <div class="layout">
-      {showSidebar && <Sidebar lang={lang} />}
+      {showSidebar && <Sidebar />}
       <main class="content" data-pagefind-body>
         <slot />
       </main>
@@ -174,12 +154,12 @@ const randomUrls = allArticles
         <strong>{t.siteName}</strong> — {t.footerText}
       </p>
       <p style="margin-top:0.4rem;">
-        <a href={home}>{t.home}</a> ·
-        <a href={`${home}all/`}>{t.allArticles}</a> ·
-        <a href={`${base}recent/`}>সাম্প্রতিক পরিবর্তন</a> ·
-        <a href={`${base}wanted/`}>চাহিদাভিত্তিক</a> ·
-        <a href={`${base}contribute/`}><strong>অবদান রাখুন</strong></a> ·
-        <a href={`${home}tags/`}>{t.tags}</a> ·
+        <a href={base}>{t.home}</a> ·
+        <a href={`${base}all/`}>{t.allArticles}</a> ·
+        <a href={`${base}recent/`}>Recent changes</a> ·
+        <a href={`${base}wanted/`}>Wanted articles</a> ·
+        <a href={`${base}tags/`}>{t.tags}</a> ·
+        <a href={`${base}contribute/`}><strong>Contribute</strong></a> ·
         <a href={rssHref}>RSS</a> ·
         <a href={`${base}sitemap.xml`}>{t.sitemap}</a> ·
         <a href="https://github.com/sayan9168/sayanox-knowledge" target="_blank" rel="noopener">GitHub</a> ·
@@ -211,7 +191,7 @@ const randomUrls = allArticles
         sidebar?.classList.toggle('open');
       });
 
-      // Random article (same language)
+      // Random article
       const randomBtn = document.getElementById('random-article');
       randomBtn?.addEventListener('click', () => {
         if (randomUrls.length > 0) {

@@ -2,9 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TagsView from '../../components/TagsView.astro';
 import { ui } from '../../i18n/ui';
-import { BASE } from '../../lib/wiki';
 ---
 
-<BaseLayout title={ui.bn.tagsTitle} description={ui.bn.tagsDesc} lang="bn" altHref={`${BASE}en/tags/`}>
-  <TagsView lang="bn" />
+<BaseLayout title={ui.tagsTitle} description={ui.tagsDesc}>
+  <TagsView />
 </BaseLayout>
