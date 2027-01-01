@@ -14,7 +14,13 @@ export const CATEGORY_ICONS: Record<string, string> = {
   Nature: '🌿',
   Places: '📍',
   Science: '🔬',
-  Culture: '🎭'
+  Culture: '🎭',
+  Biology: '🧬',
+  Chemistry: '⚗️',
+  Space: '🚀',
+  'Earth Science': '🌍',
+  Mathematics: '📐',
+  Economics: '📈'
 };
 
 export function categoryIcon(category: string): string {
